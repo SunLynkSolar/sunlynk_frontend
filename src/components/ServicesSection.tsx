@@ -127,15 +127,6 @@ function QuotePopup({
       });
       if (!res.ok) throw new Error("Submission failed");
 
-      try {
-        await fetch(`https://sunlynksolar-backend.raptpurvanchal.com/api/contacts/website-webhook`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-      } catch (e) {
-        console.error("Webhook submission error:", e);
-      }
 
       setStatus("success");
       // Redirect after showing success for 1.8 s

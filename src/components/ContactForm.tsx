@@ -78,17 +78,6 @@ export default function ContactForm({ hideTabs = false, defaultTab = "residentia
         throw new Error(errorData.error || "Failed to submit lead");
       }
 
-      try {
-        await fetch(`https://sunlynksolar-backend.raptipurvanchal.com/api/contacts/website-webhook`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(formData),
-        });
-      } catch (e) {
-        console.error("Webhook submission error:", e);
-      }
 
       return true;
     } catch (error: any) {
