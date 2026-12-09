@@ -245,7 +245,7 @@ export default function RootLayout({
           }}
         />
 
-        <script async src="https://news.google.com/swg/js/v1/publisher.js"></script> <div google-add-preferred-source-btn="true"></div>
+        <script async src="https://news.google.com/swg/js/v1/publisher.js"></script>
 
         <ClientLayoutWrapper>{children}</ClientLayoutWrapper>
       </body>
