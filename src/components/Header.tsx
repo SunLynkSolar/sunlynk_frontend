@@ -88,12 +88,12 @@ export default function Header() {
             </Link>
 
             {/* Our Offerings Dropdown */}
-            <div className="relative group">
+            <div className="relative group pb-2 -mb-2">
               <button className="flex items-center gap-1 font-semibold text-gray-800 hover:text-primary transition-colors py-2">
                 <span>Solar Solutions</span>
                 <ChevronDown size={16} />
               </button>
-              <div className="absolute left-0 top-full hidden group-hover:block bg-white shadow-xl rounded-md border border-gray-100 py-2 w-56 mt-1 transition-all duration-200">
+              <div className="absolute left-0 top-full hidden group-hover:block bg-white shadow-xl rounded-md border border-gray-100 py-2 w-56 transition-all duration-200">
                 <Link href="/solutions/residential" className="block px-4 py-2 hover:bg-gray-1000 text-sm text-gray-700 hover:text-primary font-semibold">
                   Residential
                 </Link>
@@ -110,12 +110,12 @@ export default function Header() {
             </div>
 
             {/* Solar Solutions Dropdown */}
-            <div className="relative group">
+            <div className="relative group pb-2 -mb-2">
               <button className="flex items-center gap-1 font-semibold text-gray-800 hover:text-primary transition-colors py-2">
                 <span>Solar Systems</span>
                 <ChevronDown size={16} />
               </button>
-              <div className="absolute left-0 top-full hidden group-hover:block bg-white shadow-xl rounded-md border border-gray-100 py-2 w-56 mt-1 transition-all duration-200">
+              <div className="absolute left-0 top-full hidden group-hover:block bg-white shadow-xl rounded-md border border-gray-100 py-2 w-56 transition-all duration-200">
                 {/* <Link href="/solutions/energy-storage-solutions" className="block px-4 py-2 hover:bg-gray-1000 text-sm text-gray-700 hover:text-primary font-semibold">
                   Off-Grid Solar
                 </Link> */}
@@ -129,12 +129,12 @@ export default function Header() {
             </div>
 
             {/* More Dropdown */}
-            <div className="relative group">
+            <div className="relative group pb-2 -mb-2">
               <button className="flex items-center gap-1 font-semibold text-gray-800 hover:text-primary transition-colors py-2">
                 <span>More</span>
                 <ChevronDown size={16} />
               </button>
-              <div className="absolute left-0 top-full hidden group-hover:block bg-white shadow-xl rounded-md border border-gray-100 py-2 w-56 mt-1 transition-all duration-200">
+              <div className="absolute left-0 top-full hidden group-hover:block bg-white shadow-xl rounded-md border border-gray-100 py-2 w-56 transition-all duration-200">
                 <Link href="/support/warranty" className="block px-4 py-2 hover:bg-gray-1000 text-sm text-gray-700 hover:text-primary font-medium">
                   Warranty Claims
                 </Link>
