@@ -5,7 +5,9 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import solutionsData from "@/data/solutions.json";
 import SolutionAccordion from "@/components/SolutionAccordion";
-import { Sun, CheckCircle, Phone, Mail, ArrowRight, ShieldCheck, TrendingUp, Zap, IndianRupee, BatteryCharging } from "lucide-react";
+import { Sun, CheckCircle, Phone, Mail, ArrowRight, ShieldCheck, TrendingUp, Zap, IndianRupee, BatteryCharging, Check, X } from "lucide-react";
+import FaqAccordion from "@/components/FaqAccordion";
+import FAQSchema from "@/components/FAQSchema";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 
 export function getSolutionMetadata(slug: string): Metadata {
@@ -37,7 +39,8 @@ export function getSolutionMetadata(slug: string): Metadata {
 const howItWorksIcons: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
   sun: Sun,
   chart: TrendingUp,
-  grid: Zap
+  grid: Zap,
+  rupee: IndianRupee
 };
 
 export default function SolutionDetail({ slug }: { slug: string }) {
@@ -218,18 +221,18 @@ export default function SolutionDetail({ slug }: { slug: string }) {
       </section>
 
       {/* How it works, subsidy and upgrade sections (only where the solution has this content) */}
-      {sol.howItWorks && (
+      {sol.explainer && (
         <section className="bg-[#F2F7EC] py-16 border-t border-gray-100">
           <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
             <div className="flex flex-col gap-4">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#3F7A12]">{sol.howItWorks.kicker}</span>
-              <h2 className="text-3xl md:text-4xl font-black text-[#06341C] leading-tight">{sol.howItWorks.heading}</h2>
-              {sol.howItWorks.paragraphs.map((para: string, idx: number) => (
+              <span className="text-xs font-bold uppercase tracking-widest text-[#3F7A12]">{sol.explainer.kicker}</span>
+              <h2 className="text-3xl md:text-4xl font-black text-[#06341C] leading-tight">{sol.explainer.heading}</h2>
+              {sol.explainer.paragraphs.map((para: string, idx: number) => (
                 <p key={idx} className="text-sm md:text-base text-[#231F20] leading-relaxed">{para}</p>
               ))}
             </div>
             <ul className="flex flex-col gap-3">
-              {sol.howItWorks.points.map((pt: { icon: string; text: string }, idx: number) => {
+              {sol.explainer.points.map((pt: { icon: string; text: string }, idx: number) => {
                 const Icon = howItWorksIcons[pt.icon] || Sun;
                 return (
                   <li key={idx} className="flex items-center gap-4 bg-white border border-[#06341C]/10 rounded-2xl p-4 shadow-sm">
@@ -292,6 +295,44 @@ export default function SolutionDetail({ slug }: { slug: string }) {
         </section>
       )}
 
+      {sol.comparison && (
+        <section className="bg-white py-16 px-4 md:px-8">
+          <div className="max-w-7xl mx-auto flex flex-col gap-6">
+            <div className="flex flex-col gap-3">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#3F7A12]">{sol.comparison.kicker}</span>
+              <h2 className="text-3xl md:text-4xl font-black text-[#06341C] leading-tight">{sol.comparison.heading}</h2>
+            </div>
+            <div className="overflow-x-auto rounded-2xl border border-[#06341C]/15 max-w-4xl">
+              <table className="w-full min-w-[560px] border-collapse text-left text-sm md:text-base">
+                <thead>
+                  <tr>
+                    <th scope="col" className="bg-[#06341C] p-4 w-1/3"><span className="sr-only">Feature</span></th>
+                    <th scope="col" className="bg-[#06341C] p-4 text-white font-bold">{sol.comparison.columns[0]}</th>
+                    <th scope="col" className="bg-[#006B37] p-4 text-white font-bold">{sol.comparison.columns[1]}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {sol.comparison.rows.map((row: any, rIdx: number) => (
+                    <tr key={rIdx} className="border-t border-[#06341C]/10">
+                      <th scope="row" className="p-4 font-bold text-[#06341C]">{row.label}</th>
+                      {row.cells.map((cell: { state: string; text: string }, cIdx: number) => (
+                        <td key={cIdx} className={`p-4 text-[#231F20] ${cIdx === 1 ? "bg-[#F2F7EC] font-semibold" : ""}`}>
+                          <span className="inline-flex items-center gap-2">
+                            {cell.state === "yes" && <Check size={16} className="shrink-0 text-[#24964C]" />}
+                            {cell.state === "no" && <X size={16} className="shrink-0 text-[#B42318]" />}
+                            <span>{cell.text}</span>
+                          </span>
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Dynamic Process Section */}
       {sol.process && (
         <section className="py-20 bg-gray-50 border-t border-b border-gray-100">
@@ -323,6 +364,19 @@ export default function SolutionDetail({ slug }: { slug: string }) {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+      )}
+
+      {sol.faqs && (
+        <section className="bg-white py-16 px-4 md:px-8">
+          <FAQSchema items={sol.faqs.map((f: any) => ({ question: f.question, answer: f.answer }))} />
+          <div className="max-w-4xl mx-auto flex flex-col gap-6">
+            <div className="flex flex-col gap-3">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#3F7A12]">FAQs</span>
+              <h2 className="text-3xl md:text-4xl font-black text-[#06341C] leading-tight">{sol.faqHeading || "Common questions"}</h2>
+            </div>
+            <FaqAccordion faqs={sol.faqs.map((f: any, i: number) => ({ id: i + 1, question: f.question, answer: f.answer }))} />
           </div>
         </section>
       )}

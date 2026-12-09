@@ -48,7 +48,23 @@
     "heroSub": "On-grid solar systems in Lucknow feed your home first, send the extra units to LESA through net metering, and qualify for the PM Surya Ghar subsidy.",
     "metaTitle": "On-Grid Solar System in Lucknow | Cost & Subsidy | SunLynk",
     "metaDescription": "On-grid solar system for Lucknow homes and businesses: powers your home, exports extra units to LESA through net metering, eligible for PM Surya Ghar subsidy.",
-    "howItWorks": {
+    "subsidyBand": {
+      "heading": "Up to ₹1,08,000 Subsidy on On Grid Solar",
+      "paragraphs": [
+        "Homes in Lucknow can get up to ₹78,000 from the central government under PM Surya Ghar: Muft Bijli Yojana, plus ₹30,000 from the UP government, for systems of 3 kW and above.",
+        "The subsidy is paid after installation and inspection. SunLynk Solar uses DCR panels that qualify, shows the subsidy as a separate line on your quote, and handles the full registration for you."
+      ],
+      "note": "Subsidy figures as per PM Surya Ghar and UP government norms, December 2026. Final amount depends on eligibility and system size.",
+      "ctaLabel": "Check My Subsidy",
+      "ctaHref": "/contact"
+    },
+    "upgradeNudge": {
+      "heading": "Need power during cuts? Go hybrid.",
+      "text": "On grid solar is the simplest way to cut your bill. If you also want your lights, fans and internet running when the grid goes down, a hybrid system adds a battery, keeps net metering, and qualifies for the government subsidy too.",
+      "ctaLabel": "Explore Hybrid Solar",
+      "ctaHref": "/hybrid-solar"
+    },
+    "explainer": {
       "kicker": "How it works",
       "heading": "How On Grid Solar Works",
       "paragraphs": [
@@ -70,22 +86,25 @@
         }
       ]
     },
-    "subsidyBand": {
-      "heading": "Up to ₹1,08,000 Subsidy on On Grid Solar",
-      "paragraphs": [
-        "Homes in Lucknow can get up to ₹78,000 from the central government under PM Surya Ghar: Muft Bijli Yojana, plus ₹30,000 from the UP government, for systems of 3 kW and above.",
-        "The subsidy is paid after installation and inspection. SunLynk Solar uses DCR panels that qualify, shows the subsidy as a separate line on your quote, and handles the full registration for you."
-      ],
-      "note": "Subsidy figures as per PM Surya Ghar and UP government norms, December 2026. Final amount depends on eligibility and system size.",
-      "ctaLabel": "Check My Subsidy",
-      "ctaHref": "/contact"
-    },
-    "upgradeNudge": {
-      "heading": "Need power during cuts? Go hybrid.",
-      "text": "On grid solar is the simplest way to cut your bill. If you also want your lights, fans and internet running when the grid goes down, a hybrid system adds a battery, keeps net metering, and qualifies for the government subsidy too.",
-      "ctaLabel": "Explore Hybrid Solar",
-      "ctaHref": "/hybrid-solar"
-    }
+    "faqHeading": "On grid solar questions",
+    "faqs": [
+      {
+        "question": "How much subsidy do I get on an on grid system in Lucknow?",
+        "answer": "Homes can get up to ₹1,08,000. That is up to ₹78,000 from the central government under PM Surya Ghar and ₹30,000 from the UP government, for systems of 3 kW and above."
+      },
+      {
+        "question": "Does an on grid system work during a power cut?",
+        "answer": "No. For safety, it switches off when the grid goes down. If you need power during cuts, a hybrid system with a battery is the better choice."
+      },
+      {
+        "question": "Will my electricity bill become zero?",
+        "answer": "Usually not. Net metering reduces the units you pay for, but fixed charges and meter rent still apply."
+      },
+      {
+        "question": "Can I upgrade from on grid to hybrid later?",
+        "answer": "Often yes, by adding a hybrid inverter and battery. Our team checks your system before suggesting the right setup."
+      }
+    ]
   },
   {
     "id": "hybrid-solar",
@@ -134,6 +153,132 @@
     ],
     "h1": "Hybrid Solar System in Lucknow",
     "heroSub": "Hybrid solar is fast becoming the first choice for Lucknow homes. It keeps your lights, fans and internet running during power cuts, earns credit for extra units sent to the grid, and still qualifies for the PM Surya Ghar subsidy.",
-    "metaDescription": "Hybrid solar system is now the smart choice for Lucknow homes. Use solar by day, stay powered in power cuts with battery backup and get the PM Surya Ghar subsidy."
+    "metaDescription": "Hybrid solar system is now the smart choice for Lucknow homes. Use solar by day, stay powered in power cuts with battery backup and get the PM Surya Ghar subsidy.",
+    "explainer": {
+      "kicker": "Hybrid vs on grid",
+      "heading": "Why Hybrid Is the Next Step After On Grid Solar",
+      "paragraphs": [
+        "On grid solar was the first step for most Lucknow homes. It cuts the bill, but it has one gap: when the grid goes down, the system switches off too, even on a sunny afternoon. It does this for safety.",
+        "A hybrid system closes that gap. It stores solar power in a battery and runs your essential loads during a cut. When the grid is back, it works like on grid solar again, with extra units going to net metering."
+      ],
+      "points": [
+        {
+          "icon": "grid",
+          "text": "Power during cuts for lights, fans, internet and other essentials"
+        },
+        {
+          "icon": "chart",
+          "text": "Lower bills from solar by day and net metering"
+        },
+        {
+          "icon": "rupee",
+          "text": "Subsidy support, just like on grid solar"
+        }
+      ]
+    },
+    "subsidyBand": {
+      "heading": "Subsidy on Hybrid Solar Too",
+      "paragraphs": [
+        "Many people think only on grid systems get the government subsidy. That is not the case. Hybrid systems with battery storage also qualify under PM Surya Ghar: Muft Bijli Yojana.",
+        "The subsidy is worked out on the solar panel capacity of your system. The battery is not part of the subsidy, so your quote will show both clearly. SunLynk Solar handles the full subsidy registration for you."
+      ],
+      "note": "Subsidy as per PM Surya Ghar norms, December 2026. Final amount depends on eligibility and system size.",
+      "ctaLabel": "Check My Subsidy",
+      "ctaHref": "/contact"
+    },
+    "comparison": {
+      "kicker": "Compare",
+      "heading": "On Grid vs Hybrid Solar",
+      "columns": [
+        "On Grid",
+        "Hybrid"
+      ],
+      "rows": [
+        {
+          "label": "Power during a power cut",
+          "cells": [
+            {
+              "state": "no",
+              "text": "No"
+            },
+            {
+              "state": "yes",
+              "text": "Yes, from the battery"
+            }
+          ]
+        },
+        {
+          "label": "Net metering on extra units",
+          "cells": [
+            {
+              "state": "yes",
+              "text": "Yes"
+            },
+            {
+              "state": "yes",
+              "text": "Yes"
+            }
+          ]
+        },
+        {
+          "label": "Government subsidy",
+          "cells": [
+            {
+              "state": "yes",
+              "text": "Yes"
+            },
+            {
+              "state": "yes",
+              "text": "Yes"
+            }
+          ]
+        },
+        {
+          "label": "Upfront cost",
+          "cells": [
+            {
+              "state": "text",
+              "text": "Lower"
+            },
+            {
+              "state": "text",
+              "text": "Higher, because of the battery"
+            }
+          ]
+        },
+        {
+          "label": "Best for",
+          "cells": [
+            {
+              "state": "text",
+              "text": "Areas with steady power"
+            },
+            {
+              "state": "text",
+              "text": "Homes that want backup through cuts"
+            }
+          ]
+        }
+      ]
+    },
+    "faqHeading": "Hybrid solar questions",
+    "faqs": [
+      {
+        "question": "Is there a government subsidy on hybrid solar?",
+        "answer": "Yes. Hybrid systems qualify for the PM Surya Ghar subsidy, just like on grid systems. It is calculated on the solar panel capacity, not the battery."
+      },
+      {
+        "question": "Will a hybrid system work during a power cut?",
+        "answer": "Yes. The battery keeps your essential loads running until the grid comes back."
+      },
+      {
+        "question": "Can I still use net metering with hybrid solar?",
+        "answer": "Yes. When the grid is on, extra units go to the grid and earn credit on your bill."
+      },
+      {
+        "question": "Can I upgrade my on grid system to hybrid later?",
+        "answer": "Often yes, by adding a hybrid inverter and battery. Our team checks your existing system before suggesting the right setup."
+      }
+    ]
   }
 ]

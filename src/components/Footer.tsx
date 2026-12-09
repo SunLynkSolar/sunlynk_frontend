@@ -336,7 +336,7 @@ export default function Footer() {
             </form>
             <div className="mt-4 flex items-center gap-2 text-xs text-gray-500">
               <Clock size={14} className="text-primary" />
-              <span>Mon-Sat: 9am – 6:30pm (Sunday Closed)</span>
+              <span>Working hours: 9:30 AM – 7:30 PM (Mondays Closed)</span>
             </div>
           </div>
         </div>

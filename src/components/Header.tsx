@@ -53,7 +53,7 @@ export default function Header() {
           </a>
         </div>
         <div className="text-gray-400 hidden sm:flex ">
-          <span>Hours: Mon - Sat: 9:00 AM - 6:30 PM (Sun Closed)</span>
+          <span>Working hours: 9:30 AM – 7:30 PM (Mondays Closed)</span>
         </div>
       </div>
 

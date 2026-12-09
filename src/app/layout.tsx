@@ -202,15 +202,15 @@ export default function RootLayout({
                 "openingHoursSpecification": {
                   "@type": "OpeningHoursSpecification",
                   "dayOfWeek": [
-                    "Monday",
                     "Tuesday",
                     "Wednesday",
                     "Thursday",
                     "Friday",
-                    "Saturday"
+                    "Saturday",
+                    "Sunday"
                   ],
-                  "opens": "09:00",
-                  "closes": "18:30"
+                  "opens": "09:30",
+                  "closes": "19:30"
                 },
                 "sameAs": [
                   "https://www.facebook.com/sunlynksolar?mibextid=wwXIfr&mibextid=wwXIfr",
