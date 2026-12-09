@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import { X, Sun, Phone, MapPin, User, ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 
-const POPUP_INTERVAL_MS = 60_000; // 1 minute interval
+const SCROLL_TRIGGER = 0.5; // show the popup once the visitor has scrolled 50% of the page
+const POPUP_SHOWN_KEY = "sunlynk_popup_shown"; // remembers that this visitor has already seen the popup
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 interface FormState {
@@ -22,6 +23,7 @@ export default function PopupForm() {
   const [errorMsg, setErrorMsg] = useState("");
 
   const [mounted, setMounted] = useState(false);
+  const hasShownRef = useRef(false); // backup when localStorage is blocked
   const [timeLeft, setTimeLeft] = useState({
     days: 266,
     hours: 3,
@@ -61,7 +63,7 @@ export default function PopupForm() {
 
   const openPopup = useCallback(() => {
     setIsVisible(true);
-    setTimeout(() => setIsAnimating(true), 3000); // Trigger CSS enter animation
+    setTimeout(() => setIsAnimating(true), 100); // Trigger CSS enter animation
   }, []);
 
   const closePopup = useCallback(() => {
@@ -70,17 +72,38 @@ export default function PopupForm() {
   }, []);
 
   useEffect(() => {
-    if (isVisible) return;
+    if (isVisible || hasShownRef.current) return;
 
-    // Do not show the popup if the user has already successfully submitted it
+    // Never show the popup again if this visitor has already seen or submitted it
     try {
-      if (localStorage.getItem("sunlynk_popup_submitted") === "true") return;
+      if (
+        localStorage.getItem("sunlynk_popup_submitted") === "true" ||
+        localStorage.getItem(POPUP_SHOWN_KEY) === "true"
+      ) {
+        return;
+      }
     } catch (e) {
       console.error(e);
     }
 
-    const timer = setTimeout(openPopup, POPUP_INTERVAL_MS);
-    return () => clearTimeout(timer);
+    const onScroll = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollable <= 0) return;
+      if (window.scrollY / scrollable < SCROLL_TRIGGER) return;
+
+      window.removeEventListener("scroll", onScroll);
+      hasShownRef.current = true;
+      try {
+        localStorage.setItem(POPUP_SHOWN_KEY, "true");
+      } catch (e) {
+        console.error(e);
+      }
+      openPopup();
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
   }, [isVisible, openPopup]);
 
   // Close on Escape key
@@ -220,10 +243,10 @@ export default function PopupForm() {
                     id="popup-form-title"
                     className="text-xl md:text-2xl font-black text-white leading-tight"
                   >
-                    Get up to <span className="text-amber-400 font-extrabold">₹1.8 Lakhs</span> in Government Subsidy!
+                    Get up to <span className="text-amber-400 font-extrabold">₹1,08,000</span> in Government Subsidy!
                   </h2>
                   <p className="text-[11px] text-white/85 mt-1 leading-normal">
-                    Avail government solar subsidy before 31 March 2027 and get benefits of ₹1.8 Lakhs today before it expires!
+                    Avail government solar subsidy before 31 March 2027 and get benefits of ₹1,08,000 today before it expires!
                   </p>
                 </div>
 
@@ -263,7 +286,7 @@ export default function PopupForm() {
 
                 {/* Trust badges */}
                 <div className="hidden flex-wrap gap-1.5 mt-1 lg:flex">
-                  {["25yr Warranty", "Govt Approved", "Subsidy Support up to 1.8Lakhs"].map((badge) => (
+                  {["25yr Warranty", "Govt Approved", "Subsidy Support up to ₹1,08,000"].map((badge) => (
                     <span
                       key={badge}
                       className="text-[9px] font-bold text-white/80 bg-white/10 border border-white/10 rounded px-2 py-0.5 backdrop-blur-sm"
