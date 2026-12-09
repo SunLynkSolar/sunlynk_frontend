@@ -250,6 +250,11 @@ export default function Footer() {
                   <span>•</span> Warranty Claims
                 </Link>
               </li>
+              <li>
+                <Link href="/solar-insurance" className="hover:text-primary transition-colors flex items-center gap-1">
+                  <span>•</span> Solar Insurance
+                </Link>
+              </li>
               {/* <li>
                 <Link href="/support/wms-downloads" className="hover:text-primary transition-colors flex items-center gap-1">
                   <span>•</span> WMS Products
