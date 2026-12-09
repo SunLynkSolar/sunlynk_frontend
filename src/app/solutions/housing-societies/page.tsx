@@ -11,8 +11,8 @@ import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import FAQSchema from "@/components/FAQSchema";
 
 export const metadata: Metadata = {
-  title: "Rooftop Solar Solutions for Housing Societies & RWAs | SunLynk Solar",
-  description: "Reduce common-area electricity maintenance costs for elevators, pumps, clubhouses, and lights. SunLynk installs high-efficiency rooftop solar systems for housing societies and apartments.",
+  title: "Rooftop Solar for Housing Societies in Lucknow | Energy Solutions | SunLynk Solar",
+  description: "Rooftop solar for housing societies, apartments and RWAs in Lucknow. Reduce common-area electricity maintenance costs for elevators, pumps, clubhouses, and lights.",
   keywords: [
     "housing society solar",
     "RWA solar panels",
@@ -121,23 +121,28 @@ export default function HousingSocietiesPage() {
   const faqs = [
     {
       id: 0,
-      question: "How do we get society AGM (Annual General Meeting) approval for a solar rooftop system?",
-      answer: "We support Residential Welfare Associations (RWA) and committee members throughout the approval phase. Our consultants prepare detailed custom reports, technical designs, and financial projections. We can present these metrics directly to residents during the AGM, addressing all queries regarding structural safety and payback."
+      question: "Is there a solar subsidy for housing societies?",
+      answer: "Yes. Housing societies and RWAs get ₹18,000 per kW for solar that powers common facilities, for systems up to 500 kW."
     },
     {
       id: 1,
-      question: "How is the capital expenditure (CapEx) funded by housing societies?",
-      answer: "Most societies fund the installation directly from their existing corpus or reserve fund, recovering the investment in 4 to 5 years. Alternatively, we offer credit and financing options (loans with low EMIs) so the society can transition to solar using monthly savings without depleting reserve funds."
+      question: "Can apartments install rooftop solar?",
+      answer: "Yes. In most apartments, solar goes on the shared roof and powers the common areas, such as lights, lifts, water pumps and the clubhouse."
     },
     {
       id: 2,
-      question: "Does the installation affect the usability of the society rooftop?",
-      answer: "No, we design structural mounts with raised column designs (typically 8 to 10 feet high). This raised structural framework preserves the rooftop surface, allowing residents to use the terrace for walks, community activities, and general leisure."
+      question: "How does solar power help a housing society?",
+      answer: "It cuts the common-area electricity bill, which is often one of the society's biggest monthly costs. Lower running costs can mean lower maintenance charges for every resident."
     },
     {
       id: 3,
-      question: "What happens if a resident wants to install solar panels for their individual flat?",
-      answer: "Common area solar is connected to the society utility meter to reduce shared expenses. If individual residents want flat-specific solar, the RWA can allocate specific roof sections. The resident can then install net-metered panels connecting directly to their flat's individual meter. SunLynk manages both setups."
+      question: "How does an RWA get solar panels installed?",
+      answer: "The RWA or managing committee usually makes the decision. We visit the site, then present the design, expected savings and subsidy to the committee. Once it's approved, we handle the installation, net metering and subsidy paperwork."
+    },
+    {
+      id: 4,
+      question: "Who maintains the solar system in a society?",
+      answer: "Our own service team does. Through LynkCare, we take care of regular cleaning and system checks, so the society does not need to manage maintenance itself."
     }
   ];
 
@@ -193,16 +198,16 @@ export default function HousingSocietiesPage() {
 
               {/* Headline */}
               <h1 className="text-[2rem] sm:text-4xl lg:text-5xl font-black leading-[1.12] tracking-tight text-slate-950">
-                Green Societies.{" "}
+                Rooftop Solar for Housing Societies in Lucknow:{" "}
                 <span className="block sm:inline">
                   <br className="hidden sm:block lg:hidden" />
-                  <span className="text-primary">Shared Savings.</span>
+                  <span className="text-primary">Green Societies. Shared Savings.</span>
                 </span>
               </h1>
 
               {/* Sub-copy */}
               <p className="text-sm sm:text-base text-slate-500 leading-relaxed max-w-xl">
-                Elevate your residential society's infrastructure. Power common-area lights, elevators, pumps, and EV chargers using clean solar energy, reducing maintenance bill overheads for all residents.
+                Rooftop solar for housing societies in Lucknow elevates your residential society's infrastructure. Power common-area lights, elevators, pumps, and EV chargers using clean solar energy, reducing maintenance bill overheads for all residents.
               </p>
 
               {/* Trust pills row — mobile only */}

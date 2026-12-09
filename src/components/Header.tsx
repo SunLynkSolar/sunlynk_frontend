@@ -90,12 +90,12 @@ export default function Header() {
             {/* Our Offerings Dropdown */}
             <div className="relative group">
               <button className="flex items-center gap-1 font-semibold text-gray-800 hover:text-primary transition-colors py-2">
-                <span>Our Offerings</span>
+                <span>Solar Solutions</span>
                 <ChevronDown size={16} />
               </button>
               <div className="absolute left-0 top-full hidden group-hover:block bg-white shadow-xl rounded-md border border-gray-100 py-2 w-56 mt-1 transition-all duration-200">
-                <Link href="/solutions/homes" className="block px-4 py-2 hover:bg-gray-1000 text-sm text-gray-700 hover:text-primary font-semibold">
-                  Homes
+                <Link href="/solutions/residential" className="block px-4 py-2 hover:bg-gray-1000 text-sm text-gray-700 hover:text-primary font-semibold">
+                  Residential
                 </Link>
                 <Link href="/solutions/commercial" className="block px-4 py-2 hover:bg-gray-1000 text-sm text-gray-700 hover:text-primary font-semibold">
                   Commercial
@@ -112,17 +112,17 @@ export default function Header() {
             {/* Solar Solutions Dropdown */}
             <div className="relative group">
               <button className="flex items-center gap-1 font-semibold text-gray-800 hover:text-primary transition-colors py-2">
-                <span>Solar Solutions</span>
+                <span>Solar Systems</span>
                 <ChevronDown size={16} />
               </button>
               <div className="absolute left-0 top-full hidden group-hover:block bg-white shadow-xl rounded-md border border-gray-100 py-2 w-56 mt-1 transition-all duration-200">
                 {/* <Link href="/solutions/energy-storage-solutions" className="block px-4 py-2 hover:bg-gray-1000 text-sm text-gray-700 hover:text-primary font-semibold">
                   Off-Grid Solar
                 </Link> */}
-                <Link href="/solutions/on-grid-solar" className="block px-4 py-2 hover:bg-gray-1000 text-sm text-gray-700 hover:text-primary font-semibold">
+                <Link href="/on-grid-solar" className="block px-4 py-2 hover:bg-gray-1000 text-sm text-gray-700 hover:text-primary font-semibold">
                   On Grid Solar
                 </Link>
-                <Link href="/solutions/hybrid-solar" className="block px-4 py-2 hover:bg-gray-1000 text-sm text-gray-700 hover:text-primary font-semibold">
+                <Link href="/hybrid-solar" className="block px-4 py-2 hover:bg-gray-1000 text-sm text-gray-700 hover:text-primary font-semibold">
                   Hybrid solar
                 </Link>
               </div>
@@ -203,12 +203,12 @@ export default function Header() {
                   onClick={() => toggleDropdown("offerings")}
                   className="flex justify-between items-center w-full font-semibold text-gray-800"
                 >
-                  <span>Our Offerings</span>
+                  <span>Solar Solutions</span>
                   <ChevronDown size={18} className={`transform transition-transform ${activeDropdown === "offerings" ? "rotate-180" : ""}`} />
                 </button>
                 {activeDropdown === "offerings" && (
                   <div className="pl-4 mt-2 flex flex-col gap-2 text-sm text-gray-700">
-                    <Link href="/solutions/homes" className="py-1">Homes</Link>
+                    <Link href="/solutions/residential" className="py-1">Residential</Link>
                     <Link href="/solutions/commercial" className="py-1">Commercial</Link>
                     <Link href="/solutions/housing-societies" className="py-1">Housing Societies</Link>
                     <Link href="/services" className="py-1 border-t border-gray-50 pt-2 mt-1">Solar Services & AMC</Link>
@@ -222,14 +222,14 @@ export default function Header() {
                   onClick={() => toggleDropdown("solutions")}
                   className="flex justify-between items-center w-full font-semibold text-gray-800"
                 >
-                  <span>Solar Solutions</span>
+                  <span>Solar Systems</span>
                   <ChevronDown size={18} className={`transform transition-transform ${activeDropdown === "solutions" ? "rotate-180" : ""}`} />
                 </button>
                 {activeDropdown === "solutions" && (
                   <div className="pl-4 mt-2 flex flex-col gap-2 text-sm text-gray-700">
                     {/* <Link href="/solutions/energy-storage-solutions" className="py-1">Off-Grid Solar</Link> */}
-                    <Link href="/solutions/on-grid-solar" className="py-1">On Grid Solar</Link>
-                    <Link href="/solutions/hybrid-solar" className="py-1">Hybrid solar</Link>
+                    <Link href="/on-grid-solar" className="py-1">On Grid Solar</Link>
+                    <Link href="/hybrid-solar" className="py-1">Hybrid solar</Link>
                   </div>
                 )}
               </div>

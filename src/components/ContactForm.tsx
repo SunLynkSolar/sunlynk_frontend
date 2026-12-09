@@ -296,7 +296,7 @@ export default function ContactForm({ hideTabs = false, defaultTab = "residentia
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
                 <Link
-                  href="/solutions/homes"
+                  href="/solutions/residential"
                   className="group bg-white border border-slate-100 hover:border-primary/30 p-4 rounded-xl shadow-sm transition-all duration-300 hover:scale-[1.01] flex justify-between items-center cursor-pointer"
                 >
                   <div>

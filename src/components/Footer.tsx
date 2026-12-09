@@ -207,8 +207,8 @@ export default function Footer() {
             </h4>
             <ul className="space-y-3 text-sm text-gray-400">
               <li>
-                <Link href="/solutions/homes" className="hover:text-primary transition-colors flex items-center gap-1">
-                  <span>•</span> Homes
+                <Link href="/solutions/residential" className="hover:text-primary transition-colors flex items-center gap-1">
+                  <span>•</span> Residential
                 </Link>
               </li>
               <li>
@@ -222,12 +222,12 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/solutions/on-grid-solar" className="hover:text-primary transition-colors flex items-center gap-1">
+                <Link href="/on-grid-solar" className="hover:text-primary transition-colors flex items-center gap-1">
                   <span>•</span> On Grid Solar
                 </Link>
               </li>
               <li>
-                <Link href="/solutions/hybrid-solar" className="hover:text-primary transition-colors flex items-center gap-1">
+                <Link href="/hybrid-solar" className="hover:text-primary transition-colors flex items-center gap-1">
                   <span>•</span> Hybrid Solar
                 </Link>
               </li>
@@ -367,7 +367,7 @@ export default function Footer() {
                 <span className="text-primary mt-0.5">•</span>
                 <span>
                   <strong>Residential Solar Installation:</strong> Turn your home rooftop into a powerhouse. Check our {" "}
-                  <Link href="/solutions/homes" className="text-primary hover:underline font-bold">
+                  <Link href="/solutions/residential" className="text-primary hover:underline font-bold">
                     Solar Solutions for Homes
                   </Link> {" "}
                   to claim your government subsidy.
@@ -397,7 +397,7 @@ export default function Footer() {
                 <span className="text-primary mt-0.5">•</span>
                 <span>
                   <strong>On-Grid Subsidized Systems:</strong> Save maximum on bills with official net-metering. Explore our {" "}
-                  <Link href="/solutions/on-grid-solar" className="text-primary hover:underline font-bold">
+                  <Link href="/on-grid-solar" className="text-primary hover:underline font-bold">
                     On-Grid Solar Systems
                   </Link> {" "}
                   approved by DISCOMs.
@@ -407,7 +407,7 @@ export default function Footer() {
                 <span className="text-primary mt-0.5">•</span>
                 <span>
                   <strong>Hybrid Solar Power Storage:</strong> Enjoy uninterrupted supply with battery bank systems. Read about {" "}
-                  <Link href="/solutions/hybrid-solar" className="text-primary hover:underline font-bold">
+                  <Link href="/hybrid-solar" className="text-primary hover:underline font-bold">
                     Hybrid Solar Solutions
                   </Link>{" "}
                   for off-grid utility.

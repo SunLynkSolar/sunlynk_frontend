@@ -3,6 +3,8 @@
 import React, { useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import FaqAccordion from "@/components/FaqAccordion";
+import FAQSchema from "@/components/FAQSchema";
 import {
   Sun,
   Play,
@@ -20,6 +22,29 @@ import {
   Building2,
   Layers
 } from "lucide-react";
+
+const aboutFaqs = [
+  {
+    "id": 0,
+    "question": "What is SunLynk Solar?",
+    "answer": "SunLynk Solar is a rooftop solar company in Lucknow. We install solar for homes, housing societies and businesses. Our team has more than 10 years of experience in rooftop solar."
+  },
+  {
+    "id": 1,
+    "question": "Does SunLynk Solar make its own solar panels?",
+    "answer": "No. We use Premier Energies DCR panels. Before any panel goes on your roof, it passes about 50 quality checks, including EL testing to find hidden cracks."
+  },
+  {
+    "id": 2,
+    "question": "Does SunLynk Solar use its own team for installation?",
+    "answer": "Yes. Our own team designs, installs and services every system. You deal with the same people from the first site visit to after sales support."
+  },
+  {
+    "id": 3,
+    "question": "Which areas does SunLynk Solar serve?",
+    "answer": "We install across Lucknow and nearby districts. We are also preparing to open in Kanpur, Agra, Ayodhya and Varanasi."
+  }
+];
 
 export default function About() {
   const [activeTab, setActiveTab] = useState<"mission" | "vision">("mission");
@@ -409,6 +434,17 @@ export default function About() {
           </div>
         </div>
       </section> */}
+
+      {/* About FAQs */}
+      <section className="py-16 bg-white">
+        <FAQSchema items={aboutFaqs.map((f) => ({ question: f.question, answer: f.answer }))} />
+        <div className="max-w-4xl mx-auto px-4 md:px-8">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-black text-dark">About SunLynk Solar: Common Questions</h2>
+          </div>
+          <FaqAccordion faqs={aboutFaqs} />
+        </div>
+      </section>
     </div>
   );
 }

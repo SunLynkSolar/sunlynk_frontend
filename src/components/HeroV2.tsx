@@ -169,16 +169,16 @@ export default function HeroV2() {
               {/* Heading */}
               <div className="px-4">
                 <h1 className="text-2xl lg:text-[38px] text-white font-black leading-[1.1] tracking-tight">
-                  Guaranteed Solar Generation.
+                  Rooftop Solar in Lucknow.
                   <span className="text-primary">
-                    &nbsp; Or We Pay You Back.
+                    &nbsp; Guaranteed Generation, or We Pay You Back.
                   </span>
                 </h1>
               </div>
 
               {/* Subheading */}
               <p className="px-4 text-white text-base sm:text-base font-medium leading-relaxed -mt-2">
-                Premium Rooftop Solar in Lucknow <span className="text-secondary font-extrabold">With 5 Year Guaranteed </span> Generation              </p>
+                <span className="text-secondary font-extrabold">5 Year Guaranteed Generation.</span> Subsidy on Hybrid and On Grid Solar.              </p>
 
               {/* Body */}
               <p className="px-4 text-white/80 text-sm leading-relaxed max-w-md hidden lg:block">
@@ -195,7 +195,7 @@ export default function HeroV2() {
                     <ShieldCheck size={18} />
                   </div>
                   <div className="flex flex-col">
-                    <h4 className="text-[10px] lg:text-xs text-normal lg:font-bold text-white uppercase tracking-wider leading-tight">25-Yr Panel Warranty</h4>
+                    <h4 className="text-[10px] lg:text-xs text-normal lg:font-bold text-white uppercase tracking-wider leading-tight">30+ Yr Performance Warranty</h4>
                     <span className="text-[10px] text-gray-400 font-medium leading-none mt-0.5">Premium panels</span>
                   </div>
                 </div>
@@ -205,7 +205,7 @@ export default function HeroV2() {
                     <Zap size={18} />
                   </div>
                   <div className="flex flex-col">
-                    <h4 className="text-[10px] lg:text-xs text-normal lg:font-bold text-white uppercase tracking-wider leading-tight">5-Yr Unit Protection</h4>
+                    <h4 className="text-[10px] lg:text-xs text-normal lg:font-bold text-white uppercase tracking-wider leading-tight">5-Yr Generation Guarantee</h4>
                     <span className="text-[10px] text-gray-400 font-medium leading-none mt-0.5">Output guarantee</span>
                   </div>
                 </div>
@@ -216,7 +216,7 @@ export default function HeroV2() {
                   </div>
                   <div className="flex flex-col">
                     <h4 className="text-[10px] lg:text-xs text-normal lg:font-bold text-white uppercase tracking-wider leading-tight">Govt. Subsidy Help</h4>
-                    <span className="text-[10px] text-gray-400 font-medium leading-none mt-0.5">Complete registration</span>
+                    <span className="text-[10px] text-gray-400 font-medium leading-none mt-0.5">Hybrid and on grid solar</span>
                   </div>
                 </div>
 

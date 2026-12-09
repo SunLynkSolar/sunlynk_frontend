@@ -45,7 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/privacy/`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.5 },
     { url: `${BASE_URL}/terms/`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.5 },
     { url: `${BASE_URL}/solutions/housing-societies/`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
-    { url: `${BASE_URL}/solutions/homes/`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE_URL}/solutions/residential/`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/solutions/commercial/`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/support/warranty/`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/solar-insurance/`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
@@ -94,7 +94,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // 5. Load solutions
   const solutionRoutes: MetadataRoute.Sitemap = solutionsData.map((solution) => ({
-    url: `${BASE_URL}/solutions/${solution.slug}/`,
+    url: `${BASE_URL}/${solution.slug}/`,
     lastModified: new Date(),
     changeFrequency: "monthly",
     priority: 0.8,

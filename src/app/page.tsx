@@ -4,8 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "SunLynk Solar - Premium Rooftop Solar Solutions & Subsidies",
-  description: "SunLynk Solar is a premier solar panel installation company. We design and install high-efficiency rooftop solar systems for homes, housing societies, and commercial businesses in Lucknow, Uttar Pradesh, and across India.",
+  title: "Rooftop Solar Company in Lucknow | Guaranteed Generation | SunLynk Solar",
+  description: "SunLynk Solar is a premier rooftop solar panel installation company in Lucknow for residential, housing societies, and businesses. 5-year generation guarantee, ₹8 per unit if we fall short, subsidy help and EMI.",
   keywords: [
     "solar panel installation",
     "rooftop solar panel installation",
@@ -81,33 +81,33 @@ export default function Home() {
   const faqs = [
     {
       id: 0,
-      question: "How much does rooftop solar cost in Lucknow?",
-      answer: "The cost depends on your electricity bill, roof space, system size, panel quality, inverter, and structure requirements. SunLynk gives you a custom quote after a rooftop survey."
+      question: "Which is the best rooftop solar company in Lucknow?",
+      answer: "Look for a company that puts its promises in writing. SunLynk Solar designs, installs and services every rooftop system with its own team and uses tested Premier Energies DCR panels. We also guarantee the units your system will produce. If it falls short, we pay you ₹8 for every missing unit for five years."
     },
     {
       id: 1,
-      question: "How much subsidy can I get in Uttar Pradesh?",
-      answer: "Eligible residential customers can get central subsidy up to ₹78,000, and UP may offer additional state subsidy as per current rules which as in 2026 is 108,000 at the moment. SunLynk helps you check the latest applicable subsidy before installation."
+      question: "How much does rooftop solar cost in Lucknow after subsidy?",
+      answer: "It depends on the system size and whether you choose on grid or hybrid. For homes, the PM Surya Ghar subsidy reduces the cost by up to ₹1,08,000 on a 3 kW system or bigger. After a free site survey, we give you an exact quote with the subsidy shown as a separate line."
     },
     {
       id: 2,
-      question: "How does SunLynk help with subsidy paperwork?",
-      answer: "We assist with registration, documents, application, installation records, and subsidy submission so the process stays simple for you."
+      question: "Is the government subsidy available on hybrid solar systems?",
+      answer: "Yes. The PM Surya Ghar subsidy is available on both on grid and hybrid solar systems. It is calculated on the size of your solar panels, so the battery is not included in the subsidy."
     },
     {
       id: 3,
-      question: "What is the Lynk Sure generation guarantee?",
-      answer: "Lynk Sure is SunLynk’s generation assurance plan. We estimate your system’s expected solar output and commit to performance terms based on your rooftop design."
+      question: "On grid or hybrid solar, which is better for a home in Lucknow?",
+      answer: "On grid solar costs less and cuts your bill, but it switches off when the power goes. Hybrid solar adds a battery, so your lights, fans and internet keep running during power cuts. With frequent cuts in many areas, more Lucknow homes are now choosing hybrid."
     },
     {
       id: 4,
-      question: "What happens if my system produces less than promised?",
-      answer: "We check monitoring data, site conditions, maintenance status, and guarantee terms. If the shortfall qualifies, compensation is handled as per the Lynk Sure plan."
+      question: "How long does solar panel installation take?",
+      answer: "Most home systems are installed in about 8 hours. After that, the net meter and the subsidy steps take some more time, and we handle both for you."
     },
     {
       id: 5,
-      question: "Can I install solar with EMI?",
-      answer: "Yes. EMI and solar financing options are available for eligible customers, subject to finance partner approval."
+      question: "Can I buy solar panels on EMI?",
+      answer: "Yes. You can pay through easy EMIs over 36 or 60 months, with no collateral needed. Many families find their EMI is lower than what they save on the electricity bill."
     }
   ];
 

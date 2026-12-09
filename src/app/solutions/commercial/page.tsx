@@ -11,8 +11,8 @@ import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import FAQSchema from "@/components/FAQSchema";
 
 export const metadata: Metadata = {
-  title: "Commercial & Industrial (C&I) Solar Solutions | SunLynk Solar",
-  description: "Reduce company operational costs and hit clean energy goals with SunLynk. We design and install high-performance commercial rooftop solar systems with quick ROI and Accelerated Depreciation benefits.",
+  title: "Commercial & Industrial Rooftop Solar in Lucknow | Energy Solutions | SunLynk Solar",
+  description: "Commercial & Industrial rooftop solar in Lucknow for factories, warehouses, offices and hotels. Quick ROI, Accelerated Depreciation benefits, reduce company operational costs and hit clean energy goals.",
   keywords: [
     "commercial solar panel installation",
     "industrial rooftop solar",
@@ -49,7 +49,7 @@ export default function CommercialPage() {
     },
     {
       title: "Tax Depreciation Benefits",
-      desc: "Leverage 40% Accelerated Depreciation in Year 1 to write off assets and offset corporate income taxes.",
+      desc: "Leverage up to* 40% Accelerated Depreciation in Year 1 to write off assets and offset corporate income taxes. *Final amount depends on various calculations.",
       icon: (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" className="w-5 h-5">
           <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -155,23 +155,28 @@ export default function CommercialPage() {
   const faqs = [
     {
       id: 0,
-      question: "How does Accelerated Depreciation (AD) save taxes for my business?",
-      answer: "Under the Income Tax Act section 32, businesses installing commercial rooftop solar systems are eligible for 40% Accelerated Depreciation in the first year. This write-off reduces the corporate taxable income, yielding direct cash-flow savings that effectively offset up to 10% of the initial solar system investment in Year 1."
+      question: "Is commercial rooftop solar worth it for businesses?",
+      answer: "Yes, for most businesses. Solar makes the most power during the day, which is when offices, shops and factories use the most electricity. Most commercial systems recover their cost in 3 to 4 years and keep producing power for 20 years or more."
     },
     {
       id: 1,
-      question: "What is the typical lifespan and maintenance cost of commercial solar installations?",
-      answer: "A Tier-1 solar panel has an operational life of 25+ years with a performance guarantee. Maintenance is extremely minimal, consisting primarily of regular cleaning of panels to ensure high irradiance absorption, and electrical inspections. We provide smart app tracking to notify you of any performance drops."
+      question: "Do businesses get a subsidy on commercial solar panel installation?",
+      answer: "The PM Surya Ghar subsidy is only for homes and housing societies. Businesses save through tax benefits instead, and your CA can work out the exact amount for your company."
     },
     {
       id: 2,
-      question: "Can we install solar panels if our roof structure is metallic or has high elevations?",
-      answer: "Yes, our engineers specialize in multiple structural configurations. We install custom non-penetrative mounting clamps on metal roofs (preventing water leaks) and construct raised structural columns for flat concrete roofs, preserving the space below for operational tasks or recreation."
+      question: "What is C&I solar?",
+      answer: "C&I stands for commercial and industrial. It means solar systems for factories, warehouses, offices, hotels and other business buildings. They are usually bigger than home systems and are designed around the business's daytime power use."
     },
     {
       id: 3,
-      question: "How do we monitor generation efficiency across large multi-site installations?",
-      answer: "SunLynk integrates smart cloud-based analytics with all commercial systems. Managers can check real-time generation parameters and receive alert notifications on their smartphones or office screens via the inverter's mobile app."
+      question: "Can you install solar on a factory with a metal sheet roof?",
+      answer: "Yes. During the site survey, we check whether the roof is concrete or metal sheet and design the mounting structure to suit it."
+    },
+    {
+      id: 4,
+      question: "How do you decide the right solar system size for my business?",
+      answer: "We study your electricity bills, your daytime load and the roof space you have. Then we design a system that gives you the best return."
     }
   ];
 
@@ -227,14 +232,14 @@ export default function CommercialPage() {
               </div>
 
               <h1 className="text-3xl  lg:text-5xl font-extrabold leading-[1.12] text-slate-950 tracking-tight">
-                Turn Rooftop <br />
+                Commercial &amp; Industrial Solar in Lucknow: <br />
                 <span className="text-primary relative inline-block">
-                  Assets Into Profit
+                  Turn Rooftop Assets Into Profit
                 </span>
               </h1>
 
               <p className="text-sm sm:text-base text-slate-500 leading-relaxed font-semibold max-w-xl">
-                Utility costs represent a major chunk of operational overhead. Stabilize your business expenses with a custom engineered commercial solar network featuring quick payback structures and premium smart tracking.
+                Commercial &amp; Industrial Rooftop Solar in Lucknow turns utility costs, a major chunk of operational overhead, into a stable business expense: custom-engineered commercial solar panel installation, quick payback structures and real-time performance monitoring.
               </p>
 
               {/* Trust/Key Features row — mobile only */}

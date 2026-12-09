@@ -8,21 +8,19 @@ import SolutionAccordion from "@/components/SolutionAccordion";
 import { Sun, CheckCircle, Phone, Mail, ArrowRight, ShieldCheck } from "lucide-react";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 
-interface PageProps {
-  params: Promise<{ slug: string }>;
-}
-
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const solution = solutionsData.find((s) => s.slug === slug);
+export function getSolutionMetadata(slug: string): Metadata {
+  const solution = solutionsData.find((s) => s.slug === slug) as any;
   if (!solution) {
     return {
       title: "Solution Not Found | SunLynk Solar",
     };
   }
   return {
-    title: `${solution.title} | SunLynk Solar`,
-    description: `Discover ${solution.title} by SunLynk Solar. We provide high-efficiency solar panel installations and customized energy solutions in Uttar Pradesh and across India. ${solution.description}`,
+    title: solution.metaTitle || `${solution.title} | SunLynk Solar`,
+    description:
+      solution.metaDescription ||
+      `Discover ${solution.title} by SunLynk Solar. We provide high-efficiency solar panel installations and customized energy solutions in Uttar Pradesh and across India. ${solution.description}`,
+    alternates: { canonical: `/${slug}/` },
     keywords: [
       solution.title,
       `${solution.title} installation`,
@@ -36,14 +34,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export async function generateStaticParams() {
-  return solutionsData.map((s) => ({
-    slug: s.slug,
-  }));
-}
-
-export default async function SolutionDetailPage({ params }: PageProps) {
-  const { slug } = await params;
+export default function SolutionDetail({ slug }: { slug: string }) {
   const solution = solutionsData.find((s) => s.slug === slug);
 
   if (!solution) {
@@ -64,8 +55,8 @@ export default async function SolutionDetailPage({ params }: PageProps) {
       <BreadcrumbSchema
         items={[
           { name: "Home", item: "/" },
-          { name: "Solutions", item: "/#solutions" },
-          { name: sol.title, item: `/solutions/${slug}` }
+          { name: "Solar Systems", item: "/#solutions" },
+          { name: sol.title, item: `/${slug}` }
         ]}
       />
       {/* Page Header */}
@@ -84,12 +75,15 @@ export default async function SolutionDetailPage({ params }: PageProps) {
         </div>
 
         <div className="max-w-7xl mx-auto px-4 md:px-8 relative z-10 mt-6">
-          <span className="text-primary font-bold text-xs uppercase tracking-widest block mb-2">Solutions</span>
-          <h1 className="text-3xl md:text-5xl font-black">{sol.title}</h1>
+          <span className="text-primary font-bold text-xs uppercase tracking-widest block mb-2">Solar Systems</span>
+          <h1 className="text-3xl md:text-5xl font-black">{sol.h1 || sol.title}</h1>
+          {sol.heroSub && (
+            <p className="mt-4 max-w-3xl text-sm md:text-base text-gray-300 leading-relaxed">{sol.heroSub}</p>
+          )}
           <div className="mt-4 flex items-center gap-2 text-xs md:text-sm text-gray-400">
             <Link href="/" className="hover:text-primary transition-colors">Home</Link>
             <span>/</span>
-            <span>Solutions</span>
+            <span>Solar Systems</span>
             <span>/</span>
             <span className="text-white">{sol.title}</span>
           </div>

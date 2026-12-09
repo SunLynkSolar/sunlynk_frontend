@@ -5,6 +5,13 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   trailingSlash: true,
+  async redirects() {
+    return [
+      { source: "/solutions/homes", destination: "/solutions/residential", permanent: true },
+      { source: "/solutions/on-grid-solar", destination: "/on-grid-solar", permanent: true },
+      { source: "/solutions/hybrid-solar", destination: "/hybrid-solar", permanent: true },
+    ];
+  },
   experimental: {
     turbopackPluginRuntimeStrategy: "workerThreads",
   },

@@ -488,7 +488,7 @@ export default function ServicesSection() {
                     <ArrowRight size={15} />
                   </button>
                   <Link
-                    href="/solutions/homes"
+                    href="/solutions/residential"
                     className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-gray-800 hover:text-primary transition-colors duration-300 shrink-0"
                   >
                     <span>Know More</span>
