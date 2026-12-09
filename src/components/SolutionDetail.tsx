@@ -5,7 +5,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import solutionsData from "@/data/solutions.json";
 import SolutionAccordion from "@/components/SolutionAccordion";
-import { Sun, CheckCircle, Phone, Mail, ArrowRight, ShieldCheck } from "lucide-react";
+import { Sun, CheckCircle, Phone, Mail, ArrowRight, ShieldCheck, TrendingUp, Zap, IndianRupee, BatteryCharging } from "lucide-react";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 
 export function getSolutionMetadata(slug: string): Metadata {
@@ -33,6 +33,12 @@ export function getSolutionMetadata(slug: string): Metadata {
     ]
   };
 }
+
+const howItWorksIcons: Record<string, React.ComponentType<{ size?: number; className?: string }>> = {
+  sun: Sun,
+  chart: TrendingUp,
+  grid: Zap
+};
 
 export default function SolutionDetail({ slug }: { slug: string }) {
   const solution = solutionsData.find((s) => s.slug === slug);
@@ -210,6 +216,81 @@ export default function SolutionDetail({ slug }: { slug: string }) {
 
         </div>
       </section>
+
+      {/* How it works, subsidy and upgrade sections (only where the solution has this content) */}
+      {sol.howItWorks && (
+        <section className="bg-[#F2F7EC] py-16 border-t border-gray-100">
+          <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+            <div className="flex flex-col gap-4">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#3F7A12]">{sol.howItWorks.kicker}</span>
+              <h2 className="text-3xl md:text-4xl font-black text-[#06341C] leading-tight">{sol.howItWorks.heading}</h2>
+              {sol.howItWorks.paragraphs.map((para: string, idx: number) => (
+                <p key={idx} className="text-sm md:text-base text-[#231F20] leading-relaxed">{para}</p>
+              ))}
+            </div>
+            <ul className="flex flex-col gap-3">
+              {sol.howItWorks.points.map((pt: { icon: string; text: string }, idx: number) => {
+                const Icon = howItWorksIcons[pt.icon] || Sun;
+                return (
+                  <li key={idx} className="flex items-center gap-4 bg-white border border-[#06341C]/10 rounded-2xl p-4 shadow-sm">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full ring-2 ring-[#F7931D] bg-[#F7931D]/15">
+                      <Icon size={20} className="text-[#F7931D]" />
+                    </span>
+                    <span className="text-sm md:text-base font-semibold text-[#231F20]">{pt.text}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {sol.subsidyBand && (
+        <section className="bg-white pt-16 px-4 md:px-8">
+          <div className="max-w-7xl mx-auto rounded-3xl bg-[#06341C] text-white p-6 md:p-10 grid grid-cols-1 md:grid-cols-[auto_1fr_auto] gap-6 md:gap-8 items-center shadow-lg">
+            <span className="flex h-16 w-16 items-center justify-center rounded-2xl ring-2 ring-[#F7931D] bg-[#F7931D]/15">
+              <IndianRupee size={30} className="text-[#F7931D]" />
+            </span>
+            <div className="flex flex-col gap-3">
+              <h2 className="text-2xl md:text-3xl font-black leading-tight">{sol.subsidyBand.heading}</h2>
+              {sol.subsidyBand.paragraphs.map((para: string, idx: number) => (
+                <p key={idx} className="text-sm md:text-base text-white/90 leading-relaxed max-w-3xl">{para}</p>
+              ))}
+              {sol.subsidyBand.note && (
+                <p className="text-xs text-white/70 leading-relaxed">{sol.subsidyBand.note}</p>
+              )}
+            </div>
+            <Link
+              href={sol.subsidyBand.ctaHref}
+              className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#06341C] transition-colors hover:bg-[#F2F7EC]"
+            >
+              <span>{sol.subsidyBand.ctaLabel}</span>
+              <ArrowRight size={14} />
+            </Link>
+          </div>
+        </section>
+      )}
+
+      {sol.upgradeNudge && (
+        <section className="bg-white py-16 px-4 md:px-8">
+          <div className="max-w-7xl mx-auto rounded-3xl border border-[#FBC110] border-l-8 bg-[#FBC110]/15 p-6 md:p-8 grid grid-cols-1 md:grid-cols-[auto_1fr_auto] gap-5 md:gap-6 items-center">
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white ring-2 ring-[#F7931D]">
+              <BatteryCharging size={26} className="text-[#F7931D]" />
+            </span>
+            <div className="flex flex-col gap-2">
+              <h2 className="text-xl md:text-2xl font-black text-[#06341C]">{sol.upgradeNudge.heading}</h2>
+              <p className="text-sm md:text-base text-[#231F20] leading-relaxed max-w-3xl">{sol.upgradeNudge.text}</p>
+            </div>
+            <Link
+              href={sol.upgradeNudge.ctaHref}
+              className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#006B37] bg-white px-6 py-3 text-sm font-bold text-[#006B37] transition-colors hover:bg-[#006B37] hover:text-white"
+            >
+              <span>{sol.upgradeNudge.ctaLabel}</span>
+              <ArrowRight size={14} />
+            </Link>
+          </div>
+        </section>
+      )}
 
       {/* Dynamic Process Section */}
       {sol.process && (
