@@ -195,6 +195,9 @@ export default function Footer() {
                 </svg>
               </a>
             </div>
+
+            {/* Google Preferred Source button, filled in by the Google publisher script loaded in layout.tsx */}
+            <div className="mt-6" google-add-preferred-source-btn="true"></div>
           </div>
 
           {/* Our Offerings links */}
@@ -444,8 +447,6 @@ export default function Footer() {
       <div className="bg-black py-6 relative z-10">
         <div className="max-w-7xl mx-auto px-4 md:px-8 flex justify-between items-center text-xs text-gray-500 flex-col sm:flex-row gap-4">
           <p>© Copyright {new Date().getFullYear()} by SunLynk Solar. All Rights Reserved.</p>
-          {/* Google Preferred Source button, filled in by the Google publisher script loaded in layout.tsx */}
-          <div google-add-preferred-source-btn="true"></div>
           <div className="flex gap-4">
             <Link href="/privacy" className="hover:text-gray-400">Privacy Policy</Link>
             <span className="text-gray-700">·</span>
