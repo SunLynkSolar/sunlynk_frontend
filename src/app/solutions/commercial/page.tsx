@@ -177,6 +177,11 @@ export default function CommercialPage() {
       id: 4,
       question: "How do you decide the right solar system size for my business?",
       answer: "We study your electricity bills, your daytime load and the roof space you have. Then we design a system that gives you the best return."
+    },
+    {
+      id: 5,
+      question: "What is the typical lifespan and maintenance cost of commercial solar installations?",
+      answer: "A Tier 1 solar panel has an operational life of 30+ years with a performance guarantee. Maintenance is extremely minimal, consisting primarily of regular cleaning of panels to ensure high irradiance absorption, and electrical inspections. We provide smart app tracking to notify you of any performance drops."
     }
   ];
 
@@ -228,7 +233,7 @@ export default function CommercialPage() {
                 <span className="text-amber-500 text-sm leading-none">★★★★★</span>
                 <span>Accredited C&I EPC Partner</span>
                 <span className="hidden sm:inline text-slate-300">|</span>
-                <span className="hidden sm:inline">40% Year 1 Depreciation</span>
+                <span className="hidden sm:inline">Up to 40% Year 1 Depreciation</span>
               </div>
 
               <h1 className="text-3xl  lg:text-5xl font-extrabold leading-[1.12] text-slate-950 tracking-tight">
@@ -244,7 +249,7 @@ export default function CommercialPage() {
 
               {/* Trust/Key Features row — mobile only */}
               <div className="flex flex-wrap gap-2 lg:hidden mt-1">
-                {["40% Yr 1 AD Tax Savings", "Smart App Monitoring", "~3.5 Yrs Payback"].map((t) => (
+                {["Up to 40% Yr 1 AD Tax Savings", "Smart App Monitoring", "~3.5 Yrs Payback"].map((t) => (
                   <span
                     key={t}
                     className="text-[11px] font-semibold text-slate-600 bg-slate-100 rounded-full px-3 py-1"
@@ -268,7 +273,7 @@ export default function CommercialPage() {
                 </div>
                 <div className="p-4 bg-white border border-slate-200/80 rounded-xl shadow-sm hover:shadow-md transition-shadow">
                   <TrendingUp className="text-primary mb-2" size={20} />
-                  <span className="block text-slate-950 font-extrabold text-sm">40% Year 1 AD</span>
+                  <span className="block text-slate-950 font-extrabold text-sm">Up to 40% Year 1 AD</span>
                   <span className="block text-[10px] text-slate-400 font-bold uppercase mt-0.5">Tax write-off asset</span>
                 </div>
               </div>

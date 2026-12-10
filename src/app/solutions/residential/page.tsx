@@ -103,7 +103,7 @@ export default function HomesPage() {
     {
       id: 4,
       question: "What warranty do I get on home solar panels?",
-      answer: "You get a 25+ year performance warranty and a 12-year product warranty on the panels. On top of that, our 5-year generation guarantee pays you ₹8 for every unit your system falls short."
+      answer: "You get a 30+ year performance warranty and a 12-year product warranty on the panels. On top of that, our 5-year generation guarantee pays you ₹8 for every unit your system falls short."
     },
     {
       id: 5,
@@ -707,7 +707,7 @@ export default function HomesPage() {
                   Designed for Reliability and Optimal Returns
                 </h2>
                 <p className="text-sm text-gray-200 leading-relaxed text-justify">
-                  Transitioning to clean energy shouldn't be stressful. We ensure every panel operates at peak efficiency, utilizing top-tier engineering to yield reliable generation for 25+ years.
+                  Transitioning to clean energy shouldn't be stressful. We ensure every panel operates at peak efficiency, utilizing top-tier engineering to yield reliable generation for 30+ years.
                 </p>
               </div>
 

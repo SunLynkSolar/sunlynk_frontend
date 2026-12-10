@@ -239,7 +239,7 @@ export default function CommercialCalculator() {
                     <div className="flex flex-col gap-1 border-none lg:border-l border-emerald-100 lg:pl-4 sm:pl-0">
                       <p className="text-[10px] font-bold text-emerald-800/80 uppercase tracking-wider flex items-center gap-1">
                         <span>1st Yr AD Tax Benefit</span>
-                        <span title="40% Accelerated Depreciation tax write-off in Year 1" className="cursor-pointer flex items-center">
+                        <span title="Up to 40% Accelerated Depreciation tax write-off in Year 1" className="cursor-pointer flex items-center">
                           <HelpCircle size={10} className="text-primary" />
                         </span>
                       </p>
