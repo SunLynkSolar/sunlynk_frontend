@@ -438,8 +438,8 @@ export default function ServicesSection() {
             <div className="group relative bg-white border border-gray-100 shadow-sm rounded-xl overflow-hidden flex flex-col">
               <div className="relative h-65 overflow-hidden">
                 <img
-                  src="/new_assets/homes.jpeg"
-                  alt="Solar panels on a modern home rooftop"
+                  src="/new_assets/card_residential_canopy.webp"
+                  alt="SunLynk Solar engineer with a homeowner under an elevated rooftop solar structure in Lucknow"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 object-bottom"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
@@ -512,8 +512,8 @@ export default function ServicesSection() {
             <div className="group relative bg-white border border-gray-100 shadow-sm rounded-xl overflow-hidden flex flex-col">
               <div className="relative h-auto lg:h-65 overflow-hidden">
                 <img
-                  src="/new_assets/housingSocities.webp"
-                  alt="Housing society with rooftop solar installation"
+                  src="/new_assets/card_housing_society_canopy.webp"
+                  alt="Elevated rooftop solar structures on a housing society building in Lucknow"
 
                   className="object-cover object-bottom group-hover:scale-105 transition-transform duration-500"
                 />
@@ -587,8 +587,8 @@ export default function ServicesSection() {
             <div className="group relative bg-white border border-gray-100 shadow-sm rounded-xl overflow-hidden flex flex-col">
               <div className="relative h-65 overflow-hidden">
                 <img
-                  src="/new_assets/commercial.webp"
-                  alt="Commercial building with solar panel installation"
+                  src="/new_assets/card_commercial_canopy.webp"
+                  alt="SunLynk Solar engineers inspecting an elevated solar plant on a factory roof in Lucknow"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />

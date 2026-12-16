@@ -127,8 +127,8 @@ export default function HeroV2() {
       {/* Desktop Background image */}
       <div className="hidden lg:block absolute inset-0 pointer-events-none z-0 overflow-hidden select-none">
         <Image
-          src="/new_assets/hero_banner.webp"
-          alt="Solar background image"
+          src="/new_assets/hero_banner_canopy.webp"
+          alt="SunLynk Solar elevated rooftop solar structure in Lucknow"
           fill
           className="object-cover"
           priority
@@ -145,8 +145,8 @@ export default function HeroV2() {
             {/* Mobile Background image */}
             <div className="lg:hidden absolute inset-0 pointer-events-none z-0 overflow-hidden select-none">
               <Image
-                src="/new_assets/home_hero_mobile_main.webp"
-                alt="Solar background image"
+                src="/new_assets/home_hero_mobile_canopy.webp"
+                alt="SunLynk Solar elevated rooftop solar structure in Lucknow"
                 fill
                 className="object-cover"
                 priority
