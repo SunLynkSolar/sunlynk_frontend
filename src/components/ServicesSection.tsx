@@ -22,6 +22,9 @@ import {
   MapPin,
   Loader2,
   CheckCircle2,
+  BatteryCharging,
+  Calendar,
+  Wrench,
 } from "lucide-react";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
@@ -418,16 +421,16 @@ export default function ServicesSection() {
               <strong className="text-dark font-semibold">
                 Residential Solar in Lucknow
               </strong>{" "}
-              to robust{" "}
+              with government subsidy to{" "}
+              <strong className="text-dark font-semibold">
+                Commercial Solar
+              </strong>{" "}
+              built for fast payback, and{" "}
               <strong className="text-dark font-semibold">
                 Housing Society Solar Solutions
-              </strong>{" "}
-              and setups engineered by a leading{" "}
-              <strong className="text-dark font-semibold">
-                Commercial Solar EPC Company
               </strong>
-              , we design custom systems that slash electricity bills and deliver
-              long-term value.
+              , we design custom systems that cut electricity bills and deliver
+              long term value.
             </p>
           </div>
 
@@ -444,7 +447,7 @@ export default function ServicesSection() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
                 <div className="absolute top-4 left-4 bg-emerald-600 text-white text-xs font-extrabold py-1.5 px-4 rounded-full shadow-md z-10">
-                  Save Up to 90%
+                  Up to ₹1,08,000 Subsidy
                 </div>
               </div>
 
@@ -455,7 +458,7 @@ export default function ServicesSection() {
                   </div>
                   <div className="flex flex-col">
                     <h3 className="text-xl font-extrabold text-gray-900 group-hover:text-primary transition-colors duration-300">
-                      Homes
+                      Residential
                     </h3>
                     <span className="text-xs sm:text-sm font-bold text-primary mt-0.5">
                       Reduce Your Electricity Bill by Up to 90%
@@ -464,15 +467,40 @@ export default function ServicesSection() {
                 </div>
 
                 <p className="text-xs sm:text-sm text-gray-500 leading-relaxed min-h-[40px]">
-                  Perfect for independent houses looking for maximum savings and
-                  government subsidies.
+                  For independent houses looking for maximum savings. Get up to
+                  ₹1,08,000 government subsidy under PM Surya Ghar Yojana, and we
+                  handle the full subsidy process for you.
                 </p>
+
+                <div className="grid grid-cols-3 gap-2 text-center">
+                  {[
+                    { kw: "1 kW", amt: "₹45,000", top: false },
+                    { kw: "2 kW", amt: "₹90,000", top: false },
+                    { kw: "3 kW+", amt: "₹1,08,000", top: true },
+                  ].map((t) => (
+                    <div
+                      key={t.kw}
+                      className={`rounded-lg border px-2 py-2 ${t.top ? "bg-emerald-600 border-emerald-600 text-white" : "bg-emerald-50/60 border-emerald-100 text-gray-800"}`}
+                    >
+                      <span className={`block text-[11px] font-medium ${t.top ? "text-white/90" : "text-gray-500"}`}>{t.kw}</span>
+                      <span className="block text-sm font-extrabold">{t.amt}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex items-start gap-2 rounded-lg bg-gray-900 text-white px-3 py-2.5">
+                  <BatteryCharging size={16} className="text-primary shrink-0 mt-0.5" />
+                  <span className="text-xs leading-relaxed">
+                    <strong>Subsidy on hybrid solar too.</strong> Get battery backup
+                    during power cuts, with the subsidy worked out on panel capacity.
+                  </span>
+                </div>
 
                 <div className="border-t border-dashed border-gray-200 my-1" />
 
                 <div className="grid grid-cols-3 gap-1 py-1 text-left">
-                  <SpecItem icon={<Clock size={13} className="stroke-[2.5]" />} top="Payback in" bottom="2-3 Years" border />
-                  <SpecItem icon={<ShieldCheck size={13} className="stroke-[2.5]" />} top="25 Years" bottom="Warranty" border />
+                  <SpecItem icon={<Calendar size={13} className="stroke-[2.5]" />} top="EMI" bottom="36 or 60 Mo." border />
+                  <SpecItem icon={<ShieldCheck size={13} className="stroke-[2.5]" />} top="30+ Years" bottom="Warranty" border />
                   <SpecItem icon={<Percent size={13} className="stroke-[2.5]" />} top="Up to 90%" bottom="Savings" />
                 </div>
 
@@ -508,82 +536,7 @@ export default function ServicesSection() {
               </div>
             </div>
 
-            {/* ── Card 2: Housing Societies ── */}
-            <div className="group relative bg-white border border-gray-100 shadow-sm rounded-xl overflow-hidden flex flex-col">
-              <div className="relative h-auto lg:h-65 overflow-hidden">
-                <img
-                  src="/new_assets/card_housing_society_canopy.webp"
-                  alt="Elevated rooftop solar structures on a housing society building in Lucknow"
-
-                  className="object-cover object-bottom group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-                <div className="absolute top-4 left-4 bg-emerald-600 text-white text-xs font-extrabold py-1.5 px-4 rounded-full shadow-md z-10">
-                  Save Lakhs Every Year
-                </div>
-              </div>
-
-              <div className="p-6 sm:p-8 flex flex-col flex-grow gap-5">
-                <div className="flex items-start gap-4">
-                  <div className="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-600 flex items-center justify-center text-white shadow-md">
-                    <Building2 size={22} />
-                  </div>
-                  <div className="flex flex-col">
-                    <h3 className="text-xl font-extrabold text-gray-900 group-hover:text-primary transition-colors duration-300">
-                      Housing Societies
-                    </h3>
-                    <span className="text-xs sm:text-sm font-bold text-primary mt-0.5">
-                      Reduce Common Area Costs Significantly
-                    </span>
-                  </div>
-                </div>
-
-                <p className="text-xs sm:text-sm text-gray-500 leading-relaxed min-h-[40px]">
-                  Smart solar solutions for RWAs &amp; Apartment Complexes to
-                  lower electricity expenses.
-                </p>
-
-                <div className="border-t border-dashed border-gray-200 my-1" />
-
-                <div className="grid grid-cols-3 gap-1 py-1 text-left">
-                  <SpecItem icon={<Coins size={13} className="stroke-[2.5]" />} top="Save ₹10-50" bottom="Lakhs Annually" border />
-                  <SpecItem icon={<Clock size={13} className="stroke-[2.5]" />} top="Payback in" bottom="3 - 5 Years" border />
-                  <SpecItem icon={<ShieldCheck size={13} className="stroke-[2.5]" />} top="25 Years" bottom="Warranty" />
-                </div>
-
-                <div className="flex items-center justify-between gap-4 mt-2">
-                  <button
-                    id="society-get-quote-btn"
-                    onClick={() =>
-                      open({ label: "Society", type: "society", redirectUrl: "/contact" })
-                    }
-                    className="flex-grow bg-emerald-600 text-white font-extrabold py-2.5 px-4 rounded-lg text-center text-xs sm:text-sm flex items-center justify-center gap-1.5 hover:bg-emerald-700 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer"
-                  >
-                    <span>Get Free Consultation</span>
-                    <ArrowRight size={15} />
-                  </button>
-                  <Link
-                    href="/solutions/housing-societies"
-                    className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-gray-800 hover:text-primary transition-colors duration-300 shrink-0"
-                  >
-                    <span>Know More</span>
-                    <ArrowRight size={14} className="text-primary" />
-                  </Link>
-                </div>
-
-                <div className="bg-emerald-50/50 border border-emerald-100/50 rounded-xl px-3.5 py-2.5 flex items-center gap-2 mt-auto">
-                  <Users size={15} className="text-primary shrink-0" />
-                  <span className="text-xs font-bold text-gray-700">
-                    Best for:{" "}
-                    <span className="font-normal text-gray-600">
-                      Apartments, RWAs, Gated Communities
-                    </span>
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* ── Card 3: Commercial ── */}
+            {/* ── Card 2: Commercial ── */}
             <div className="group relative bg-white border border-gray-100 shadow-sm rounded-xl overflow-hidden flex flex-col">
               <div className="relative h-65 overflow-hidden">
                 <img
@@ -613,16 +566,30 @@ export default function ServicesSection() {
                 </div>
 
                 <p className="text-xs sm:text-sm text-gray-500 leading-relaxed min-h-[40px]">
-                  High-performance solar systems for factories, warehouses,
-                  offices &amp; commercial spaces.
+                  High performance rooftop solar for factories, warehouses, offices
+                  and commercial spaces, designed around your daytime power use.
                 </p>
+
+                <ul className="flex flex-col gap-2">
+                  {[
+                    "Payback in 3 to 4 years",
+                    "Tax benefits through accelerated depreciation",
+                    "Hybrid with battery backup for critical loads",
+                    "Free feasibility study and shadow analysis",
+                  ].map((t) => (
+                    <li key={t} className="flex items-start gap-2 text-xs sm:text-sm text-gray-600">
+                      <CheckCircle2 size={15} className="text-primary shrink-0 mt-0.5" />
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ul>
 
                 <div className="border-t border-dashed border-gray-200 my-1" />
 
                 <div className="grid grid-cols-3 gap-1 py-1 text-left">
-                  <SpecItem icon={<TrendingUp size={13} className="stroke-[2.5]" />} top="ROI in" bottom="3 - 4 Years" border />
+                  <SpecItem icon={<TrendingUp size={13} className="stroke-[2.5]" />} top="ROI in" bottom="3 to 4 Years" border />
                   <SpecItem icon={<FileText size={13} className="stroke-[2.5]" />} top="Tax Benefits" bottom="Available" border />
-                  <SpecItem icon={<ShieldCheck size={13} className="stroke-[2.5]" />} top="25 Years" bottom="Warranty" />
+                  <SpecItem icon={<ShieldCheck size={13} className="stroke-[2.5]" />} top="30+ Years" bottom="Warranty" />
                 </div>
 
                 <div className="flex items-center justify-between gap-4 mt-2">
@@ -657,7 +624,109 @@ export default function ServicesSection() {
               </div>
             </div>
 
+            {/* ── Card 3: Housing Societies ── */}
+            <div className="group relative bg-white border border-gray-100 shadow-sm rounded-xl overflow-hidden flex flex-col">
+              <div className="relative h-auto lg:h-65 overflow-hidden">
+                <img
+                  src="/new_assets/card_housing_society_canopy.webp"
+                  alt="Elevated rooftop solar structures on a housing society building in Lucknow"
+
+                  className="w-full h-full object-cover object-bottom group-hover:scale-105 transition-transform duration-500"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+                <div className="absolute top-4 left-4 bg-emerald-600 text-white text-xs font-extrabold py-1.5 px-4 rounded-full shadow-md z-10">
+                  Save Lakhs Every Year
+                </div>
+              </div>
+
+              <div className="p-6 sm:p-8 flex flex-col flex-grow gap-5">
+                <div className="flex items-start gap-4">
+                  <div className="flex-shrink-0 w-12 h-12 rounded-full bg-emerald-600 flex items-center justify-center text-white shadow-md">
+                    <Building2 size={22} />
+                  </div>
+                  <div className="flex flex-col">
+                    <h3 className="text-xl font-extrabold text-gray-900 group-hover:text-primary transition-colors duration-300">
+                      Housing Societies
+                    </h3>
+                    <span className="text-xs sm:text-sm font-bold text-primary mt-0.5">
+                      Reduce Common Area Costs Significantly
+                    </span>
+                  </div>
+                </div>
+
+                <p className="text-xs sm:text-sm text-gray-500 leading-relaxed min-h-[40px]">
+                  Smart solar solutions for RWAs and apartment complexes to lower
+                  electricity expenses on lifts, pumps and common lights.
+                </p>
+
+                <ul className="flex flex-col gap-2">
+                  {[
+                    "₹18,000 per kW subsidy for common facilities",
+                    "Support with RWA approvals and paperwork",
+                  ].map((t) => (
+                    <li key={t} className="flex items-start gap-2 text-xs sm:text-sm text-gray-600">
+                      <CheckCircle2 size={15} className="text-primary shrink-0 mt-0.5" />
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="border-t border-dashed border-gray-200 my-1" />
+
+                <div className="grid grid-cols-3 gap-1 py-1 text-left">
+                  <SpecItem icon={<Coins size={13} className="stroke-[2.5]" />} top="Save ₹10 to 50" bottom="Lakhs/yr" border />
+                  <SpecItem icon={<Percent size={13} className="stroke-[2.5]" />} top="Subsidy" bottom="₹18,000/kW" border />
+                  <SpecItem icon={<ShieldCheck size={13} className="stroke-[2.5]" />} top="30+ Years" bottom="Warranty" />
+                </div>
+
+                <div className="flex items-center justify-between gap-4 mt-2">
+                  <button
+                    id="society-get-quote-btn"
+                    onClick={() =>
+                      open({ label: "Society", type: "society", redirectUrl: "/contact" })
+                    }
+                    className="flex-grow bg-emerald-600 text-white font-extrabold py-2.5 px-4 rounded-lg text-center text-xs sm:text-sm flex items-center justify-center gap-1.5 hover:bg-emerald-700 shadow-sm hover:shadow-md transition-all duration-300 cursor-pointer"
+                  >
+                    <span>Get Free Consultation</span>
+                    <ArrowRight size={15} />
+                  </button>
+                  <Link
+                    href="/solutions/housing-societies"
+                    className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-gray-800 hover:text-primary transition-colors duration-300 shrink-0"
+                  >
+                    <span>Know More</span>
+                    <ArrowRight size={14} className="text-primary" />
+                  </Link>
+                </div>
+
+                <div className="bg-emerald-50/50 border border-emerald-100/50 rounded-xl px-3.5 py-2.5 flex items-center gap-2 mt-auto">
+                  <Users size={15} className="text-primary shrink-0" />
+                  <span className="text-xs font-bold text-gray-700">
+                    Best for:{" "}
+                    <span className="font-normal text-gray-600">
+                      Apartments, RWAs, Gated Communities
+                    </span>
+                  </span>
+                </div>
+              </div>
+            </div>
+
+
           </div>
+          {/* AMC strip */}
+          <Link
+            href="/services"
+            className="mt-8 flex items-center gap-3 rounded-xl border border-emerald-100 bg-emerald-50/60 px-5 py-4 hover:bg-emerald-50 transition-colors"
+          >
+            <span className="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-600 flex items-center justify-center text-white">
+              <Wrench size={18} />
+            </span>
+            <span className="flex-grow text-sm text-gray-700">
+              <strong className="text-gray-900">Already have solar?</strong> Our Solar AMC
+              and Services team cleans, checks and repairs any rooftop system, from ₹249 a visit.
+            </span>
+            <ArrowRight size={18} className="text-primary shrink-0" />
+          </Link>
         </div>
       </section>
 

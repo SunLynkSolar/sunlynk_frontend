@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ShieldCheck, Zap, Coins, CreditCard } from "lucide-react";
+import { ArrowRight, ShieldCheck, Zap, Coins, CreditCard, Home as HomeIcon, Building2, BatteryCharging } from "lucide-react";
 import ContactForm from "./ContactForm";
 
 function useCountDown(target: number, from: number, duration = 2500) {
@@ -162,7 +162,7 @@ export default function HeroV2() {
                   <svg className="w-3.5 h-3.5 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                   </svg>
-                  25 Year Performance Warranty
+                  5 Year Guaranteed Generation on Hybrid and On Grid Solar
                 </span>
               </div>
 
@@ -176,14 +176,29 @@ export default function HeroV2() {
                 </h1>
               </div>
 
-              {/* Subheading */}
-              <p className="px-4 text-white text-base sm:text-base font-medium leading-relaxed -mt-2">
-                <span className="text-secondary font-extrabold">5 Year Guaranteed Generation.</span> Subsidy on Hybrid and On Grid Solar.              </p>
-
-              {/* Body */}
-              <p className="px-4 text-white/80 text-sm leading-relaxed max-w-md hidden lg:block">
-                SunLynk Solar helps homeowners, housing societies, and businesses install solar with subsidy support, EMI options, and our Lynk Sure generation guarantee.
+              {/* Lead */}
+              <p className="px-4 text-white/85 text-sm lg:text-base leading-relaxed max-w-lg -mt-2">
+                SunLynk Solar designs and installs rooftop solar for homes and businesses in Lucknow. Choose hybrid solar for battery backup during power cuts, or on grid solar for the lowest cost, with every system covered by our LynkSure generation guarantee.
               </p>
+
+              {/* Segment links */}
+              <div className="px-4 flex flex-wrap items-center gap-4 text-sm font-bold text-white">
+                <Link href="/solutions/residential" className="inline-flex items-center gap-2 border-l-2 border-primary pl-3 hover:text-primary transition-colors">
+                  <HomeIcon size={16} className="text-primary" /> Solar for Homes
+                </Link>
+                <Link href="/solutions/commercial" className="inline-flex items-center gap-2 border-l-2 border-primary pl-3 hover:text-primary transition-colors">
+                  <Building2 size={16} className="text-primary" /> Commercial Rooftop Solar
+                </Link>
+              </div>
+
+              {/* Hybrid pill */}
+              <Link href="/hybrid-solar" className="mx-4 self-start inline-flex items-center gap-3 rounded-xl border border-secondary/40 bg-black/30 backdrop-blur-sm px-4 py-2.5 hover:bg-black/40 transition-colors">
+                <BatteryCharging size={18} className="text-secondary shrink-0" />
+                <span className="flex flex-col leading-tight">
+                  <span className="text-sm font-bold text-white">Hybrid Solar, the Next Step After On Grid</span>
+                  <span className="text-xs text-secondary">Battery backup in power cuts</span>
+                </span>
+              </Link>
 
               {/* Trust mini */}
 
@@ -195,8 +210,8 @@ export default function HeroV2() {
                     <ShieldCheck size={18} />
                   </div>
                   <div className="flex flex-col">
-                    <h4 className="text-[10px] lg:text-xs text-normal lg:font-bold text-white uppercase tracking-wider leading-tight">30+ Yr Performance Warranty</h4>
-                    <span className="text-[10px] text-gray-400 font-medium leading-none mt-0.5">Premium panels</span>
+                    <h4 className="text-[10px] lg:text-xs text-normal lg:font-bold text-white uppercase tracking-wider leading-tight">30+ Yr</h4>
+                    <span className="text-[10px] text-gray-400 font-medium leading-none mt-0.5">Performance Warranty</span>
                   </div>
                 </div>
 
@@ -205,8 +220,8 @@ export default function HeroV2() {
                     <Zap size={18} />
                   </div>
                   <div className="flex flex-col">
-                    <h4 className="text-[10px] lg:text-xs text-normal lg:font-bold text-white uppercase tracking-wider leading-tight">5-Yr Generation Guarantee</h4>
-                    <span className="text-[10px] text-gray-400 font-medium leading-none mt-0.5">Output guarantee</span>
+                    <h4 className="text-[10px] lg:text-xs text-normal lg:font-bold text-white uppercase tracking-wider leading-tight">5 Yr</h4>
+                    <span className="text-[10px] text-gray-400 font-medium leading-none mt-0.5">Generation Guarantee</span>
                   </div>
                 </div>
 
@@ -215,8 +230,8 @@ export default function HeroV2() {
                     <Coins size={18} />
                   </div>
                   <div className="flex flex-col">
-                    <h4 className="text-[10px] lg:text-xs text-normal lg:font-bold text-white uppercase tracking-wider leading-tight">Govt. Subsidy Help</h4>
-                    <span className="text-[10px] text-gray-400 font-medium leading-none mt-0.5">Hybrid and on grid solar</span>
+                    <h4 className="text-[10px] lg:text-xs text-normal lg:font-bold text-white uppercase tracking-wider leading-tight">₹8/unit</h4>
+                    <span className="text-[10px] text-gray-400 font-medium leading-none mt-0.5">Paid if We Fall Short</span>
                   </div>
                 </div>
 
@@ -225,8 +240,8 @@ export default function HeroV2() {
                     <CreditCard size={18} />
                   </div>
                   <div className="flex flex-col">
-                    <h4 className="text-[10px] lg:text-xs text-normal lg:font-bold text-white uppercase tracking-wider leading-tight">EMI Options</h4>
-                    <span className="text-[10px] text-gray-400 font-medium leading-none mt-0.5">Flexible financing</span>
+                    <h4 className="text-[10px] lg:text-xs text-normal lg:font-bold text-white uppercase tracking-wider leading-tight">EMI</h4>
+                    <span className="text-[10px] text-gray-400 font-medium leading-none mt-0.5">36 or 60 Months</span>
                   </div>
                 </div>
               </div>
