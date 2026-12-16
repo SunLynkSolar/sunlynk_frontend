@@ -496,7 +496,7 @@ export default function ServicesSection() {
                   </span>
                 </div>
 
-                <div className="border-t border-dashed border-gray-200 my-1" />
+                <div className="border-t border-dashed border-gray-200 mt-auto mb-1" />
 
                 <div className="grid grid-cols-3 gap-1 py-1 text-left">
                   <SpecItem icon={<Calendar size={13} className="stroke-[2.5]" />} top="EMI" bottom="36 or 60 Mo." border />
@@ -524,7 +524,7 @@ export default function ServicesSection() {
                   </Link>
                 </div>
 
-                <div className="bg-emerald-50/50 border border-emerald-100/50 rounded-xl px-3.5 py-2.5 flex items-center gap-2 mt-auto">
+                <div className="bg-emerald-50/50 border border-emerald-100/50 rounded-xl px-3.5 py-2.5 flex items-center gap-2">
                   <TrendingUp size={15} className="text-primary shrink-0" />
                   <span className="text-xs font-bold text-gray-700">
                     Best for:{" "}
@@ -584,7 +584,7 @@ export default function ServicesSection() {
                   ))}
                 </ul>
 
-                <div className="border-t border-dashed border-gray-200 my-1" />
+                <div className="border-t border-dashed border-gray-200 mt-auto mb-1" />
 
                 <div className="grid grid-cols-3 gap-1 py-1 text-left">
                   <SpecItem icon={<TrendingUp size={13} className="stroke-[2.5]" />} top="ROI in" bottom="3 to 4 Years" border />
@@ -612,7 +612,7 @@ export default function ServicesSection() {
                   </Link>
                 </div>
 
-                <div className="bg-emerald-50/50 border border-emerald-100/50 rounded-xl px-3.5 py-2.5 flex items-center gap-2 mt-auto">
+                <div className="bg-emerald-50/50 border border-emerald-100/50 rounded-xl px-3.5 py-2.5 flex items-center gap-2">
                   <Building2 size={15} className="text-primary shrink-0" />
                   <span className="text-xs font-bold text-gray-700">
                     Best for:{" "}
@@ -626,7 +626,7 @@ export default function ServicesSection() {
 
             {/* ── Card 3: Housing Societies ── */}
             <div className="group relative bg-white border border-gray-100 shadow-sm rounded-xl overflow-hidden flex flex-col">
-              <div className="relative h-auto lg:h-65 overflow-hidden">
+              <div className="relative h-65 overflow-hidden">
                 <img
                   src="/new_assets/card_housing_society_canopy.webp"
                   alt="Elevated rooftop solar structures on a housing society building in Lucknow"
@@ -671,7 +671,7 @@ export default function ServicesSection() {
                   ))}
                 </ul>
 
-                <div className="border-t border-dashed border-gray-200 my-1" />
+                <div className="border-t border-dashed border-gray-200 mt-auto mb-1" />
 
                 <div className="grid grid-cols-3 gap-1 py-1 text-left">
                   <SpecItem icon={<Coins size={13} className="stroke-[2.5]" />} top="Save ₹10 to 50" bottom="Lakhs/yr" border />
@@ -699,7 +699,7 @@ export default function ServicesSection() {
                   </Link>
                 </div>
 
-                <div className="bg-emerald-50/50 border border-emerald-100/50 rounded-xl px-3.5 py-2.5 flex items-center gap-2 mt-auto">
+                <div className="bg-emerald-50/50 border border-emerald-100/50 rounded-xl px-3.5 py-2.5 flex items-center gap-2">
                   <Users size={15} className="text-primary shrink-0" />
                   <span className="text-xs font-bold text-gray-700">
                     Best for:{" "}
