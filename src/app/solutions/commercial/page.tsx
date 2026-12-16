@@ -95,49 +95,6 @@ export default function CommercialPage() {
     }
   ];
 
-  const suitableFor = [
-    {
-      name: "Factories",
-      desc: "Offsets heavy daytime machinery loads and lowers per-unit utility tariffs.",
-      image: "/new_assets/commercial/factories.webp"
-    },
-    {
-      name: "Warehouses",
-      desc: "Utilizes vast flat roof areas for massive generation and cold storage offsets.",
-      image: "/new_assets/commercial/warehouse.webp"
-    },
-    {
-      name: "Educational Institutions",
-      desc: "Reduces high daytime lighting and computer lab loads while promoting green campus values.",
-      image: "/new_assets/commercial/school.webp"
-    },
-    {
-      name: "Hospitals",
-      desc: "Secures reliable hybrid solar backup for critical care units, cooling, and diagnostic loads.",
-      image: "/new_assets/commercial/hospital.webp"
-    },
-    {
-      name: "Hotels",
-      desc: "Powers 24/7 central air conditioning, heating, and laundry systems with maximum savings.",
-      image: "/new_assets/commercial/hotels.webp"
-    },
-    {
-      name: "Office Buildings",
-      desc: "Offsets heavy HVAC overheads and meets corporate ESG carbon compliance goals.",
-      image: "/new_assets/commercial/offices.webp"
-    },
-    {
-      name: "Retail Establishments",
-      desc: "Cuts daytime lighting, elevators, and air conditioning costs for a lower carbon footprint.",
-      image: "/new_assets/commercial/retail.webp"
-    },
-    {
-      name: "Industrial Facilities",
-      desc: "Leverages open-access grids, large-scale structures, and high Accelerated Depreciation tax benefits.",
-      image: "/new_assets/commercial/industry.webp"
-    }
-  ];
-
   const solutions = [
     {
       title: "Commercial On-Grid Solar Systems",
@@ -207,8 +164,8 @@ export default function CommercialPage() {
         {/* Desktop-only background image (bottom-left) */}
         <div className="absolute left-0 bottom-0 w-[62%] h-[80%] z-0 pointer-events-none overflow-hidden hidden lg:block">
           <Image
-            src="/assets/images/service/solar_commercial.webp"
-            alt="Commercial solar rooftop background"
+            src="/new_assets/commercial/hero_commercial_canopy.webp"
+            alt="SunLynk Solar engineers on an industrial rooftop solar plant in Lucknow"
             fill
             className="object-cover object-bottom"
             priority
@@ -416,8 +373,8 @@ export default function CommercialPage() {
 
               <div className="relative aspect-[4/5] rounded-xl overflow-hidden shadow-2xl border border-slate-200/60 z-10">
                 <Image
-                  src="/assets/images/service/solar_commercial.webp"
-                  alt="Industrial commercial building solar array setup"
+                  src="/new_assets/commercial/benefits_commercial_canopy.webp"
+                  alt="SunLynk Solar engineer checking the inverter on an elevated factory rooftop solar plant"
                   fill
                   className="object-cover group-hover:scale-102 transition-transform duration-500"
                 />

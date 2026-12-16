@@ -21,7 +21,7 @@ const sectors: Sector[] = [
     tab: "Factories",
     title: "Solar for Factories",
     lead: "Covers heavy daytime machinery loads and lowers your per unit power cost.",
-    image: "/new_assets/commercial/factories.webp",
+    image: "/new_assets/commercial/factories_canopy.webp",
     loads: ["Machines and motors", "Air compressors", "Shop floor lighting", "Ventilation"],
     helps: [
       "Solar generates most during day shifts, when your machines draw the most power, so nearly every unit is used on site.",
@@ -36,7 +36,7 @@ const sectors: Sector[] = [
     tab: "Warehouses",
     title: "Solar for Warehouses",
     lead: "Large flat roofs mean big generation, with savings on cold storage too.",
-    image: "/new_assets/commercial/warehouse.webp",
+    image: "/new_assets/commercial/warehouse_canopy.webp",
     loads: ["Lighting", "Cold rooms", "Forklift charging", "Loading dock equipment"],
     helps: [
       "Big, open roofs fit a larger system, so solar can cover a bigger share of the bill.",
@@ -51,7 +51,7 @@ const sectors: Sector[] = [
     tab: "Educational Institutions",
     title: "Solar for Educational Institutions",
     lead: "Cuts daytime lighting and computer lab loads and supports a green campus.",
-    image: "/new_assets/commercial/school.webp",
+    image: "/new_assets/commercial/school_canopy.webp",
     loads: ["Classroom fans and lights", "Computer labs", "Office air conditioning", "Water pumps"],
     helps: [
       "Classes run from morning to afternoon, which matches solar hours almost exactly.",
@@ -66,7 +66,7 @@ const sectors: Sector[] = [
     tab: "Hospitals",
     title: "Solar for Hospitals",
     lead: "Hybrid backup keeps critical care units, cooling and diagnostic machines running.",
-    image: "/new_assets/commercial/hospital.webp",
+    image: "/new_assets/commercial/hospital_canopy.webp",
     loads: ["ICU and OT equipment", "Diagnostic machines", "Air conditioning", "Lifts and lighting"],
     helps: [
       "Hospitals run day and night, and solar takes care of a large part of the daytime load.",
@@ -81,7 +81,7 @@ const sectors: Sector[] = [
     tab: "Hotels",
     title: "Solar for Hotels",
     lead: "Brings down the cost of round the clock air conditioning, heating and laundry.",
-    image: "/new_assets/commercial/hotels.webp",
+    image: "/new_assets/commercial/hotels_canopy.webp",
     loads: ["Room air conditioning", "Water heating", "Laundry", "Kitchen and lifts"],
     helps: [
       "Air conditioning peaks on hot afternoons, when solar output is at its highest.",
@@ -96,7 +96,7 @@ const sectors: Sector[] = [
     tab: "Office Buildings",
     title: "Solar for Office Buildings",
     lead: "Offsets heavy air conditioning costs and helps you meet ESG goals.",
-    image: "/new_assets/commercial/offices.webp",
+    image: "/new_assets/commercial/offices_canopy.webp",
     loads: ["Air conditioning", "Computers and servers", "Lighting", "Lifts"],
     helps: [
       "Office hours line up with solar hours, so most solar power is used inside the building.",
@@ -111,7 +111,7 @@ const sectors: Sector[] = [
     tab: "Retail Establishments",
     title: "Solar for Retail Establishments",
     lead: "Cuts daytime lighting, lift and air conditioning costs for showrooms and stores.",
-    image: "/new_assets/commercial/retail.webp",
+    image: "/new_assets/commercial/retail_canopy.webp",
     loads: ["Display lighting", "Air conditioning", "Refrigerated counters", "Lifts and escalators"],
     helps: [
       "Shops are open and fully lit during the day, when solar is generating.",
@@ -126,7 +126,7 @@ const sectors: Sector[] = [
     tab: "Industrial Facilities",
     title: "Solar for Industrial Facilities",
     lead: "High loads, large rooftops and accelerated depreciation make the numbers work best.",
-    image: "/new_assets/commercial/industry.webp",
+    image: "/new_assets/commercial/industry_canopy.webp",
     loads: ["Process machinery", "Pumps and motors", "Furnaces and HVAC", "Plant lighting"],
     helps: [
       "Large rooftops make room for systems of hundreds of kW, where savings add up fastest.",
