@@ -723,7 +723,7 @@ export default function ServicesSection() {
             </span>
             <span className="flex-grow text-sm text-gray-700">
               <strong className="text-gray-900">Already have solar?</strong> Our Solar AMC
-              and Services team cleans, checks and repairs any rooftop system, from ₹249 a visit.
+              and Services team cleans, checks and repairs any rooftop system, from ₹599 a visit.
             </span>
             <ArrowRight size={18} className="text-primary shrink-0" />
           </Link>

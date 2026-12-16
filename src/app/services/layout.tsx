@@ -3,7 +3,7 @@ import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 
 export const metadata: Metadata = {
   title: "Solar Panel Cleaning & Maintenance Services | SunLynk Solar",
-  description: "SunLynk Solar provides premium solar panel cleaning, electrical inspection, fault fixes, and earthing services for all brands. Book a trial package for ₹249 or check out our yearly AMC plans.",
+  description: "SunLynk Solar provides premium solar panel cleaning, electrical inspection, fault fixes, and earthing services for all brands. Book a trial package for ₹599 or check out our yearly AMC plans.",
   keywords: [
     "solar panel cleaning Lucknow",
     "solar maintenance services",

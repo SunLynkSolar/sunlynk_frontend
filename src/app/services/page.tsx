@@ -135,7 +135,7 @@ function ServiceBookingPopup({
         fullName: form.fullName.trim(),
         whatsappNumber: form.whatsappNumber.trim(),
         pinCode: form.pinCode.trim(),
-        message: `Solar Service Booking Request: ${form.packageType === "trial" ? "Trial Package (₹249)" : "Full Year AMC Plan"}`
+        message: `Solar Service Booking Request: ${form.packageType === "trial" ? "Trial Package (₹599)" : "Full Year AMC Plan"}`
       };
 
       const res = await fetch(`${API_URL}/api/leads`, {
@@ -229,7 +229,7 @@ function ServiceBookingPopup({
                     onChange={handleChange}
                     className="w-full h-11 px-3 rounded-xl border border-gray-200 bg-gray-50 text-sm text-gray-800 outline-none transition-all focus:ring-2 focus:ring-primary/25 focus:border-primary font-medium"
                   >
-                    <option value="trial">Basic Trial Service (₹249)</option>
+                    <option value="trial">Basic Trial Service (₹599)</option>
                     <option value="amc">Full Year AMC Maintenance (Custom Quote)</option>
                   </select>
                 </div>
@@ -494,7 +494,7 @@ export default function ServicesPage() {
 
                 {/* Price */}
                 <div className="my-6 flex items-baseline gap-1">
-                  <span className="text-4xl font-black text-dark">₹249</span>
+                  <span className="text-4xl font-black text-dark">₹599</span>
                   <span className="text-xs text-gray-400 font-bold uppercase tracking-wider">/ Visit Trial</span>
                 </div>
 
@@ -804,7 +804,7 @@ export default function ServicesPage() {
             Ready to Restore Your Solar Performance?
           </h2>
           <p className="text-sm sm:text-base text-gray-300 max-w-2xl leading-relaxed">
-            Don't let dust, loose connections, or earth leakages drain your power output. Schedule a trial cleaning visit for ₹249 or start a full-year AMC today.
+            Don't let dust, loose connections, or earth leakages drain your power output. Schedule a trial cleaning visit for ₹599 or start a full-year AMC today.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 mt-2">
             <button
