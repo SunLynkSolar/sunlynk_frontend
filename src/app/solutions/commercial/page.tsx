@@ -9,6 +9,7 @@ import FaqAccordion from "@/components/FaqAccordion";
 import GoogleReviews from "@/components/GoogleReviews";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 import FAQSchema from "@/components/FAQSchema";
+import CommercialSectors from "@/components/CommercialSectors";
 
 export const metadata: Metadata = {
   title: "Commercial & Industrial Rooftop Solar in Lucknow | Energy Solutions | SunLynk Solar",
@@ -230,26 +231,24 @@ export default function CommercialPage() {
 
               {/* Rated badge */}
               <div className="flex items-center gap-2 bg-white border border-slate-200 rounded-full py-1.5 px-3.5 self-start text-[11px] sm:text-xs font-bold text-slate-600 shadow-sm">
-                <span className="text-amber-500 text-sm leading-none">★★★★★</span>
-                <span>Accredited C&I EPC Partner</span>
-                <span className="hidden sm:inline text-slate-300">|</span>
-                <span className="hidden sm:inline">Up to 40% Year 1 Depreciation</span>
+                <Building2 size={14} className="text-primary" />
+                <span>Commercial &amp; Industrial Rooftop Solar</span>
               </div>
 
               <h1 className="text-3xl  lg:text-5xl font-extrabold leading-[1.12] text-slate-950 tracking-tight">
-                Commercial &amp; Industrial Solar in Lucknow: <br />
+                Commercial &amp; Industrial Solar in Lucknow <br />
                 <span className="text-primary relative inline-block">
                   Turn Rooftop Assets Into Profit
                 </span>
               </h1>
 
               <p className="text-sm sm:text-base text-slate-500 leading-relaxed font-semibold max-w-xl">
-                Commercial &amp; Industrial Rooftop Solar in Lucknow turns utility costs, a major chunk of operational overhead, into a stable business expense: custom-engineered commercial solar panel installation, quick payback structures and real-time performance monitoring.
+                Utility costs are a major chunk of your operating overhead. Our custom engineered commercial solar panel installation turns them into a stable, predictable expense with quick payback, and hybrid solar with battery backup keeps your critical machines running through power cuts.
               </p>
 
               {/* Trust/Key Features row — mobile only */}
               <div className="flex flex-wrap gap-2 lg:hidden mt-1">
-                {["Up to 40% Yr 1 AD Tax Savings", "Smart App Monitoring", "~3.5 Yrs Payback"].map((t) => (
+                {["3 to 4 Yrs Average Payback", "Up to 40%* Year 1 Depreciation", "Hybrid Backup in Power Cuts", "30+ Yr Performance Warranty"].map((t) => (
                   <span
                     key={t}
                     className="text-[11px] font-semibold text-slate-600 bg-slate-100 rounded-full px-3 py-1"
@@ -259,28 +258,24 @@ export default function CommercialPage() {
                 ))}
               </div>
 
-              {/* Corporate Specs HUD layout — desktop only */}
-              <div className="hidden lg:grid grid-cols-3 gap-4 mt-4 max-w-xl">
-                <div className="p-4 bg-white border border-slate-200/80 rounded-xl shadow-sm hover:shadow-md transition-shadow">
-                  <Cpu className="text-primary mb-2" size={20} />
-                  <span className="block text-slate-950 font-extrabold text-sm">Smart Tracking</span>
-                  <span className="block text-[10px] text-slate-400 font-bold uppercase mt-0.5">App Monitoring</span>
-                </div>
-                <div className="p-4 bg-white border border-slate-200/80 rounded-xl shadow-sm hover:shadow-md transition-shadow">
-                  <BarChart3 className="text-primary mb-2" size={20} />
-                  <span className="block text-slate-950 font-extrabold text-sm">~3.5 Yrs Payback</span>
-                  <span className="block text-[10px] text-slate-400 font-bold uppercase mt-0.5">High IRR Yield</span>
-                </div>
-                <div className="p-4 bg-white border border-slate-200/80 rounded-xl shadow-sm hover:shadow-md transition-shadow">
-                  <TrendingUp className="text-primary mb-2" size={20} />
-                  <span className="block text-slate-950 font-extrabold text-sm">Up to 40% Year 1 AD</span>
-                  <span className="block text-[10px] text-slate-400 font-bold uppercase mt-0.5">Tax write-off asset</span>
-                </div>
+              {/* Key stats — desktop only */}
+              <div className="hidden lg:grid grid-cols-4 gap-3 mt-4 max-w-2xl">
+                {[
+                  { b: "3 to 4 Yrs", t: "Average Payback" },
+                  { b: "Up to 40%*", t: "Year 1 Depreciation" },
+                  { b: "Hybrid", t: "Backup in Power Cuts" },
+                  { b: "30+ Yr", t: "Performance Warranty" },
+                ].map((x) => (
+                  <div key={x.b} className="p-4 bg-white border border-slate-200/80 rounded-xl shadow-sm text-center">
+                    <span className="block text-primary font-extrabold text-lg">{x.b}</span>
+                    <span className="block text-[11px] text-slate-500 font-bold mt-0.5">{x.t}</span>
+                  </div>
+                ))}
               </div>
             </div>
 
             {/* Right Column: Form card */}
-            <div className="lg:col-span-5 w-full pt-2 pb-8 sm:pb-10 lg:py-16">
+            <div id="lead" className="lg:col-span-5 w-full pt-2 pb-8 sm:pb-10 lg:py-16 scroll-mt-24">
               <div className="bg-white rounded-xl sm:rounded-xl shadow-[0_4px_32px_rgba(0,0,0,0.08)] border border-slate-200/60 overflow-hidden">
                 <ContactForm hideTabs={true} defaultTab="commercial" />
               </div>
@@ -288,6 +283,26 @@ export default function CommercialPage() {
 
           </div>
         </div>
+      </section>
+
+      {/* Trust strip */}
+      <section className="bg-slate-50 border-y border-slate-100">
+        <ul className="max-w-7xl mx-auto px-4 md:px-8 py-6 grid grid-cols-2 lg:grid-cols-4 gap-3">
+          {[
+            { b: "Own EPC Team", t: "Design, install and service in house", i: <Users size={18} /> },
+            { b: "Premier Energies Panels", t: "Quality checked before install", i: <ShieldCheck size={18} /> },
+            { b: "RCC and Metal Sheet Roofs", t: "Structures built for your roof", i: <Factory size={18} /> },
+            { b: "Smart Monitoring", t: "Live generation on every install", i: <BarChart3 size={18} /> },
+          ].map((x) => (
+            <li key={x.b} className="flex items-start gap-3 bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
+              <span className="w-9 h-9 shrink-0 rounded-lg bg-amber-50 text-secondary flex items-center justify-center">{x.i}</span>
+              <span className="flex flex-col">
+                <b className="text-sm text-slate-900">{x.b}</b>
+                <span className="text-xs text-slate-500">{x.t}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Solutions Available */}
@@ -348,57 +363,7 @@ export default function CommercialPage() {
         </div>
       </section>
 
-      {/* Creative Interactive Suitability Grid */}
-      <section className="py-20 bg-[#065F46] border-b border-white/[0.06]">
-        <div className="max-w-7xl mx-auto px-4 md:px-8">
-
-          <div className="text-center max-w-3xl mx-auto mb-16 flex flex-col items-center gap-3">
-            <div className="inline-flex items-center gap-2">
-              <span className="h-[2px] w-6 bg-emerald-500"></span>
-              <span className="text-base uppercase tracking-wider font-bold text-emerald-400">Suitability Profile</span>
-              <span className="h-[2px] w-6 bg-emerald-500"></span>
-            </div>
-            <h2 className="text-3xl md:text-5xl font-extrabold text-white leading-tight">
-              Sectors and Adaptability
-            </h2>
-            <p className="text-sm sm:text-base text-gray-100 max-w-2xl leading-relaxed">
-              Our engineering systems are custom configured according to specific sector utility consumption footprints.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
-            {suitableFor.map((item, idx) => (
-              <div
-                key={idx}
-                className="bg-[#071813]/90 border border-emerald-950/45 rounded-md overflow-hidden hover:border-emerald-500/35 hover:shadow-2xl hover:shadow-emerald-950/40 hover:-translate-y-1.5 transition-all duration-500 text-left group flex flex-col"
-              >
-                {/* Image Showcase */}
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-emerald-950/20">
-                  <img
-                    src={item.image}
-                    alt={`${item.name} with solar panel installation`}
-
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-
-                </div>
-
-                {/* Card Content */}
-                <div className="p-5 flex flex-col gap-1.5 flex-grow">
-                  <h3 className="text-xl font-extrabold text-white group-hover:text-emerald-400 transition-colors">
-                    {item.name}
-                  </h3>
-                  <p className="text-[11px] text-slate-300 leading-normal">
-                    {item.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
+      <CommercialSectors />
 
       {/* Benefits and Technical Details */}
       <section className="py-20 bg-white border-b border-slate-100 relative overflow-hidden">
