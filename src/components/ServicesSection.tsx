@@ -480,7 +480,7 @@ export default function ServicesSection() {
                   ].map((t) => (
                     <div
                       key={t.kw}
-                      className={`rounded-lg border px-2 py-2 ${t.top ? "bg-emerald-600 border-emerald-600 text-white" : "bg-emerald-50/60 border-emerald-100 text-gray-800"}`}
+                      className={`rounded-lg border px-2 py-2 ${t.top ? "bg-[#006B37] border-[#006B37] text-white" : "bg-[#F2F7EC] border-[#53BB6C]/30 text-[#231F20]"}`}
                     >
                       <span className={`block text-[11px] font-medium ${t.top ? "text-white/90" : "text-gray-500"}`}>{t.kw}</span>
                       <span className="block text-sm font-extrabold">{t.amt}</span>
@@ -488,8 +488,8 @@ export default function ServicesSection() {
                   ))}
                 </div>
 
-                <div className="flex items-start gap-2 rounded-lg bg-gray-900 text-white px-3 py-2.5">
-                  <BatteryCharging size={16} className="text-primary shrink-0 mt-0.5" />
+                <div className="flex items-start gap-2 rounded-lg bg-[#06341C] text-white px-3 py-2.5">
+                  <BatteryCharging size={16} className="text-[#53BB6C] shrink-0 mt-0.5" />
                   <span className="text-xs leading-relaxed">
                     <strong>Subsidy on hybrid solar too.</strong> Get battery backup
                     during power cuts, with the subsidy worked out on panel capacity.
@@ -578,7 +578,7 @@ export default function ServicesSection() {
                     "Free feasibility study and shadow analysis",
                   ].map((t) => (
                     <li key={t} className="flex items-start gap-2 text-xs sm:text-sm text-gray-600">
-                      <CheckCircle2 size={15} className="text-primary shrink-0 mt-0.5" />
+                      <CheckCircle2 size={15} className="text-[#53BB6C] shrink-0 mt-0.5" />
                       <span>{t}</span>
                     </li>
                   ))}
@@ -665,7 +665,7 @@ export default function ServicesSection() {
                     "Support with RWA approvals and paperwork",
                   ].map((t) => (
                     <li key={t} className="flex items-start gap-2 text-xs sm:text-sm text-gray-600">
-                      <CheckCircle2 size={15} className="text-primary shrink-0 mt-0.5" />
+                      <CheckCircle2 size={15} className="text-[#53BB6C] shrink-0 mt-0.5" />
                       <span>{t}</span>
                     </li>
                   ))}
@@ -716,16 +716,16 @@ export default function ServicesSection() {
           {/* AMC strip */}
           <Link
             href="/services"
-            className="mt-8 flex items-center gap-3 rounded-xl border border-emerald-100 bg-emerald-50/60 px-5 py-4 hover:bg-emerald-50 transition-colors"
+            className="mt-8 flex items-center gap-3 rounded-xl border border-[#53BB6C]/30 bg-[#F2F7EC] px-5 py-4 hover:bg-white transition-colors"
           >
-            <span className="flex-shrink-0 w-10 h-10 rounded-full bg-emerald-600 flex items-center justify-center text-white">
+            <span className="flex-shrink-0 w-10 h-10 rounded-full bg-[#F7931D] flex items-center justify-center text-white">
               <Wrench size={18} />
             </span>
             <span className="flex-grow text-sm text-gray-700">
               <strong className="text-gray-900">Already have solar?</strong> Our Solar AMC
               and Services team cleans, checks and repairs any rooftop system, from ₹599 a visit.
             </span>
-            <ArrowRight size={18} className="text-primary shrink-0" />
+            <ArrowRight size={18} className="text-[#006B37] shrink-0" />
           </Link>
         </div>
       </section>

@@ -183,20 +183,20 @@ export default function HeroV2() {
 
               {/* Segment links */}
               <div className="px-4 flex flex-wrap items-center gap-4 text-sm font-bold text-white">
-                <Link href="/solutions/residential" className="inline-flex items-center gap-2 border-l-2 border-primary pl-3 hover:text-primary transition-colors">
-                  <HomeIcon size={16} className="text-primary" /> Solar for Homes
+                <Link href="/solutions/residential" className="inline-flex items-center gap-2 border-l-2 border-[#53BB6C] pl-3 hover:text-[#53BB6C] transition-colors">
+                  <HomeIcon size={16} className="text-[#53BB6C]" /> Solar for Homes
                 </Link>
-                <Link href="/solutions/commercial" className="inline-flex items-center gap-2 border-l-2 border-primary pl-3 hover:text-primary transition-colors">
-                  <Building2 size={16} className="text-primary" /> Commercial Rooftop Solar
+                <Link href="/solutions/commercial" className="inline-flex items-center gap-2 border-l-2 border-[#53BB6C] pl-3 hover:text-[#53BB6C] transition-colors">
+                  <Building2 size={16} className="text-[#53BB6C]" /> Commercial Rooftop Solar
                 </Link>
               </div>
 
               {/* Hybrid pill */}
-              <Link href="/hybrid-solar" className="mx-4 self-start inline-flex items-center gap-3 rounded-xl border border-secondary/40 bg-black/30 backdrop-blur-sm px-4 py-2.5 hover:bg-black/40 transition-colors">
-                <BatteryCharging size={18} className="text-secondary shrink-0" />
+              <Link href="/hybrid-solar" className="mx-4 self-start inline-flex items-center gap-3 rounded-xl border border-[#53BB6C]/50 bg-black/30 backdrop-blur-sm px-4 py-2.5 hover:bg-black/40 transition-colors">
+                <BatteryCharging size={18} className="text-[#53BB6C] shrink-0" />
                 <span className="flex flex-col leading-tight">
                   <span className="text-sm font-bold text-white">Hybrid Solar, the Next Step After On Grid</span>
-                  <span className="text-xs text-secondary">Battery backup in power cuts</span>
+                  <span className="text-xs text-[#72B228]">Battery backup in power cuts</span>
                 </span>
               </Link>
 

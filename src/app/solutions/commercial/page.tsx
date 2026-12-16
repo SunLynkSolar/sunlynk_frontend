@@ -188,7 +188,7 @@ export default function CommercialPage() {
 
               {/* Rated badge */}
               <div className="flex items-center gap-2 bg-white border border-slate-200 rounded-full py-1.5 px-3.5 self-start text-[11px] sm:text-xs font-bold text-slate-600 shadow-sm">
-                <Building2 size={14} className="text-primary" />
+                <Building2 size={14} className="text-[#3F7A12]" />
                 <span>Commercial &amp; Industrial Rooftop Solar</span>
               </div>
 
@@ -224,7 +224,7 @@ export default function CommercialPage() {
                   { b: "30+ Yr", t: "Performance Warranty" },
                 ].map((x) => (
                   <div key={x.b} className="p-4 bg-white border border-slate-200/80 rounded-xl shadow-sm text-center">
-                    <span className="block text-primary font-extrabold text-lg">{x.b}</span>
+                    <span className="block text-[#3F7A12] font-extrabold text-lg">{x.b}</span>
                     <span className="block text-[11px] text-slate-500 font-bold mt-0.5">{x.t}</span>
                   </div>
                 ))}
@@ -252,7 +252,7 @@ export default function CommercialPage() {
             { b: "Smart Monitoring", t: "Live generation on every install", i: <BarChart3 size={18} /> },
           ].map((x) => (
             <li key={x.b} className="flex items-start gap-3 bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
-              <span className="w-9 h-9 shrink-0 rounded-lg bg-amber-50 text-secondary flex items-center justify-center">{x.i}</span>
+              <span className="w-9 h-9 shrink-0 rounded-lg bg-[#F7931D] text-white flex items-center justify-center">{x.i}</span>
               <span className="flex flex-col">
                 <b className="text-sm text-slate-900">{x.b}</b>
                 <span className="text-xs text-slate-500">{x.t}</span>
