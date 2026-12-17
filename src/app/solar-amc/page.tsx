@@ -34,6 +34,24 @@ import {
   ClipboardList
 } from "lucide-react";
 
+import CleaningComparison from "./CleaningComparison";
+import SolarAmcFaqs from "./SolarAmcFaqs";
+
+const servicedBrands = [
+  { name: "Tata Power Solar", logo: "tata" },
+  { name: "DMEGC Solar", logo: "dmegc" },
+  { name: "Waaree Solar", logo: "waaree" },
+  { name: "Loom Solar", logo: "loom" },
+  { name: "Luminous", logo: "luminous" },
+  { name: "Growatt", logo: "growatt" },
+  { name: "Hitachi", logo: "hitachi" },
+  { name: "Sungrow", logo: "sungrow" },
+  { name: "Sineng Electric", logo: "sineng" },
+  { name: "Microtek", logo: "microtek" },
+  { name: "Vikram Solar", logo: "vikram" },
+  { name: "Adani Solar", logo: "adani" },
+];
+
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 // ─── Interfaces ────────────────────────────────────────────────────────────────
@@ -401,21 +419,6 @@ export default function ServicesPage() {
     },
   ];
 
-  const brandNames = [
-    "Tata Power Solar",
-    "DMEGC Solar",
-    "Waaree Solar",
-    "Loom Solar",
-    "Luminous",
-    "Growatt",
-    "Hitachi",
-    "Sungrow",
-    "Sineng Electric",
-    "Microtek",
-    "Vikram Solar",
-    "Adani Solar",
-  ];
-
   return (
     <div className="min-h-screen bg-slate-50 text-dark">
       {/* 1. Hero Header Banner */}
@@ -439,10 +442,10 @@ export default function ServicesPage() {
               <span className="text-white font-medium">Solar Services & AMC</span>
             </div>
             <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-white mt-2 drop-shadow-md">
-              Solar Services & <span className="text-primary">AMC Maintenance</span>
+              Solar AMC in Lucknow That Keeps Your System <span className="text-primary">Clean, Checked and Earning</span>
             </h1>
             <p className="text-sm md:text-base text-gray-300 max-w-2xl leading-relaxed mt-2">
-              Keep your solar panels performing at maximum efficiency. We provide professional cleaning, earthing audits, fault fixes, and scheduled preventive maintenance for all brands.
+              We clean, check and repair rooftop solar systems of every major brand across Lucknow, including ones another company installed. Book a single solar panel cleaning visit, choose an yearly AMC with an 18-point solar maintenance check or if we installed your system, use LynkCare, the free 5-year AMC every registered vendor must give under PM Surya Ghar.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4 mt-4">
               <a
@@ -472,7 +475,7 @@ export default function ServicesPage() {
               <span className="h-[2px] w-6 bg-primary" />
             </div>
             <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 leading-tight">
-              Compare Our Cleaning & AMC Plans
+              Compare Our Solar Panel Cleaning & AMC Plans in Lucknow
             </h2>
             <p className="text-sm text-gray-500 mt-2">
               Choose the package that fits your solar installation. From a simple trial clean to year-round technical coverage.
@@ -648,7 +651,7 @@ export default function ServicesPage() {
               <span className="h-[2px] w-6 bg-primary" />
             </div>
             <h2 className="text-3xl md:text-4xl font-extrabold text-gray-900 leading-tight">
-              Our 18-Point Technical Checklist
+              Our 18-Point Solar Maintenance Checklist
             </h2>
             <p className="text-sm text-gray-500 mt-2">
               We perform a rigorous testing process during AMC visits. Select the category tabs below to see exactly what we inspect and the industrial tools we employ.
@@ -757,19 +760,25 @@ export default function ServicesPage() {
               Compatible with All Major Solar & Inverter Brands
             </h2>
             <p className="text-sm text-gray-500 mt-2">
-              We service panels and inverter systems from all global manufacturers. No matter where you bought it, we keep it working.
+              We provide Solar panel and inverter service for every brand from all global manufacturers. No matter where you bought it, we keep it working.
             </p>
           </div>
 
           {/* Brands grid styling */}
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 max-w-6xl mx-auto">
-            {brandNames.map((name, index) => (
+            {servicedBrands.map(({ name, logo }) => (
               <div
-                key={index}
+                key={name}
                 className="bg-gray-50 border border-gray-150 hover:border-emerald-200 hover:bg-emerald-50/20 rounded-2xl p-5 flex flex-col items-center justify-center text-center transition-all duration-300 shadow-sm group hover:-translate-y-0.5"
               >
-                <div className="w-10 h-10 rounded-full bg-white border border-gray-100 text-primary flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform mb-3">
-                  <Sun size={18} />
+                <div className="relative mb-3 h-10 w-full max-w-28">
+                  <Image
+                    src={`/new_assets/solar-amc/brands/${logo}.webp`}
+                    alt=""
+                    fill
+                    sizes="112px"
+                    className="object-contain"
+                  />
                 </div>
                 <span className="text-xs sm:text-sm font-extrabold text-slate-800 tracking-wide">{name}</span>
               </div>
@@ -790,7 +799,10 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* 5. CTA Booking Banner */}
+      <CleaningComparison />
+      <SolarAmcFaqs />
+
+      {/* CTA Booking Banner */}
       <section className="py-20 bg-gradient-to-br from-slate-900 via-slate-850 to-emerald-950 text-white relative overflow-hidden">
         {/* Background Grid Accent */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#0f172a_1px,transparent_1px),linear-gradient(to_bottom,#0f172a_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-20" />
@@ -801,7 +813,7 @@ export default function ServicesPage() {
             <Settings size={22} className="animate-spin" style={{ animationDuration: "12s" }} />
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black leading-tight">
-            Ready to Restore Your Solar Performance?
+            Get in Touch with SunLynk Solar Service for solar Panel Cleaning or AMC in Lucknow
           </h2>
           <p className="text-sm sm:text-base text-gray-300 max-w-2xl leading-relaxed">
             Don't let dust, loose connections, or earth leakages drain your power output. Schedule a trial cleaning visit for ₹599 or start a full-year AMC today.

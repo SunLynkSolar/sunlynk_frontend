@@ -52,7 +52,7 @@ export default function SolarCalculator() {
   };
 
   return (
-    <section className="py-16 bg-gradient-to-b from-white to-gray-50 border-t border-gray-100" id="solar-calculator">
+    <section className="py-16 bg-gradient-to-b from-white to-gray-50 border-t border-gray-100 scroll-mt-24" id="solar-calculator">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
 
         {/* Section Header */}

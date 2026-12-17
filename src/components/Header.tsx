@@ -103,7 +103,7 @@ export default function Header() {
                 <Link href="/solutions/housing-societies" className="block px-4 py-2 hover:bg-gray-1000 text-sm text-gray-700 hover:text-primary font-semibold">
                   Housing Societies
                 </Link>
-                <Link href="/services" className="block px-4 py-2 hover:bg-gray-1000 text-sm text-gray-700 hover:text-primary font-semibold border-t border-gray-50 mt-1 pt-2">
+                <Link href="/solar-amc" className="block px-4 py-2 hover:bg-gray-1000 text-sm text-gray-700 hover:text-primary font-semibold border-t border-gray-50 mt-1 pt-2">
                   Solar Services & AMC
                 </Link>
               </div>
@@ -147,6 +147,9 @@ export default function Header() {
                 </Link>
                 <Link href="/faqs" className="block px-4 py-2 hover:bg-gray-1000 text-sm text-gray-700 hover:text-primary font-medium">
                   FAQs
+                </Link>
+                <Link href="/#solar-calculator" className="block px-4 py-2 hover:bg-gray-1000 text-sm text-gray-700 hover:text-primary font-medium">
+                  Solar Savings Calculator
                 </Link>
                 <Link href="/solar-glossary" className="block px-4 py-2 hover:bg-gray-1000 text-sm text-gray-700 hover:text-primary font-medium">
                   Solar Glossary
@@ -211,7 +214,7 @@ export default function Header() {
                     <Link href="/solutions/residential" className="py-1">Residential</Link>
                     <Link href="/solutions/commercial" className="py-1">Commercial</Link>
                     <Link href="/solutions/housing-societies" className="py-1">Housing Societies</Link>
-                    <Link href="/services" className="py-1 border-t border-gray-50 pt-2 mt-1">Solar Services & AMC</Link>
+                    <Link href="/solar-amc" className="py-1 border-t border-gray-50 pt-2 mt-1">Solar Services & AMC</Link>
                   </div>
                 )}
               </div>
@@ -249,6 +252,16 @@ export default function Header() {
                     <Link href="/solar-insurance" className="py-1">Solar Insurance</Link>
                     <Link href="/blog" className="py-1 border-t border-gray-50 pt-2 mt-1">Blog</Link>
                     <Link href="/faqs" className="py-1">FAQs</Link>
+                    <Link
+                      href="/#solar-calculator"
+                      className="py-1"
+                      onClick={() => {
+                        setIsOpen(false);
+                        setActiveDropdown(null);
+                      }}
+                    >
+                      Solar Savings Calculator
+                    </Link>
                     <Link href="/solar-glossary" className="py-1">Solar Glossary</Link>
                   </div>
                 )}

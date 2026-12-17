@@ -232,7 +232,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/services" className="hover:text-primary transition-colors flex items-center gap-1">
+                <Link href="/solar-amc" className="hover:text-primary transition-colors flex items-center gap-1">
                   <span>•</span> Solar Services & AMC
                 </Link>
               </li>

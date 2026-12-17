@@ -715,7 +715,7 @@ export default function ServicesSection() {
           </div>
           {/* AMC strip */}
           <Link
-            href="/services"
+            href="/solar-amc"
             className="mt-8 flex items-center gap-3 rounded-xl border border-[#53BB6C]/30 bg-[#F2F7EC] px-5 py-4 hover:bg-white transition-colors"
           >
             <span className="flex-shrink-0 w-10 h-10 rounded-full bg-[#F7931D] flex items-center justify-center text-white">
