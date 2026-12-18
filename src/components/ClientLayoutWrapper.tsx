@@ -32,7 +32,7 @@ export default function ClientLayoutWrapper({
     <>
       <Header />
       <main className="flex-grow">{children}</main>
-      <PopupForm />
+      {!isAmc && <PopupForm />}
       <Footer />
 
       {/* Floating Connect Widget */}
