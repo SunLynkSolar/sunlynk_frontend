@@ -493,8 +493,8 @@ export default function ServicesPage() {
       style={{ ["--color-primary" as string]: "#006B37", ["--color-primary-hover" as string]: "#06341C" } as React.CSSProperties}
     >
       {/* 1. Hero Header Banner */}
-      <section className="px-4 md:px-8 pt-6 pb-2">
-        <div className="max-w-7xl mx-auto relative rounded-2xl overflow-hidden py-20 md:py-28 bg-dark text-white flex items-center justify-center">
+      <section>
+        <div className="relative w-full overflow-hidden min-h-[70vh] md:min-h-[calc(100vh-180px)] py-20 md:py-28 bg-dark text-white flex items-center justify-center">
           <div className="absolute inset-0 z-0">
             <Image
               src="/new_assets/aftersales.webp"
