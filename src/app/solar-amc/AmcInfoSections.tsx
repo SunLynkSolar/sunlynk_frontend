@@ -51,7 +51,7 @@ export function ServiceArea() {
 
 export function SolarSetups() {
   return (
-    <section className="py-16 md:py-20 bg-[#F2F7EC] border-b border-gray-100">
+    <section className="py-16 md:py-20 bg-white border-b border-gray-100">
       <div className="max-w-7xl mx-auto px-4 md:px-8">
         <div className="text-center max-w-3xl mx-auto mb-10">
           <span className="text-xs uppercase tracking-[0.2em] font-bold text-[#3F7A12]">Residential and Commercial</span>

@@ -38,6 +38,7 @@ import CleaningComparison from "./CleaningComparison";
 import SolarAmcFaqs from "./SolarAmcFaqs";
 import SunLynkSureResults, { SunLynkSureContact } from "./SunLynkSureResults";
 import { ServiceArea, SolarSetups, NeglectRisks } from "./AmcInfoSections";
+import GenerationLoss from "./GenerationLoss";
 
 const servicedBrands = [
   { name: "Tata Power Solar", logo: "tata" },
@@ -487,7 +488,10 @@ export default function ServicesPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 text-dark">
+    <div
+      className="min-h-screen bg-slate-50 text-dark"
+      style={{ ["--color-primary" as string]: "#006B37", ["--color-primary-hover" as string]: "#06341C" } as React.CSSProperties}
+    >
       {/* 1. Hero Header Banner */}
       <section className="px-4 md:px-8 pt-6 pb-2">
         <div className="max-w-7xl mx-auto relative rounded-2xl overflow-hidden py-20 md:py-28 bg-dark text-white flex items-center justify-center">
@@ -509,7 +513,7 @@ export default function ServicesPage() {
               <span className="text-white font-medium">Solar Services & AMC</span>
             </div>
             <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-white mt-2 drop-shadow-md">
-              Solar AMC in Lucknow That Keeps Your System <span className="text-primary">Clean, Checked and Earning</span>
+              Solar AMC in Lucknow That Keeps Your System <span className="text-[#72B228]">Clean, Checked and Earning</span>
             </h1>
             <p className="text-sm md:text-base text-gray-300 max-w-2xl leading-relaxed mt-2">
               We clean, check and repair rooftop solar systems of every major brand across Lucknow, including ones another company installed. Book a single solar panel cleaning visit, choose an yearly AMC with an 18-point solar maintenance check or if we installed your system, use LynkCare, the free 5-year AMC every registered vendor must give under PM Surya Ghar.
@@ -630,7 +634,7 @@ export default function ServicesPage() {
               </div>
 
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold mb-4 border border-primary/20">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#53BB6C]/10 text-[#53BB6C] text-xs font-bold mb-4 border border-[#53BB6C]/30">
                   <ShieldCheck size={12} />
                   Annual Maintenance Contract
                 </div>
@@ -648,7 +652,7 @@ export default function ServicesPage() {
                 {/* Features */}
                 <ul className="space-y-4">
                   <li className="flex items-start gap-3">
-                    <span className="w-5 h-5 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center shrink-0 mt-0.5 text-primary">
+                    <span className="w-5 h-5 rounded-full bg-[#53BB6C]/15 border border-[#53BB6C]/40 flex items-center justify-center shrink-0 mt-0.5 text-[#53BB6C]">
                       <CheckCircle2 size={13} className="stroke-[2.5]" />
                     </span>
                     <span className="text-sm text-gray-200 font-medium">
@@ -656,7 +660,7 @@ export default function ServicesPage() {
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="w-5 h-5 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center shrink-0 mt-0.5 text-primary">
+                    <span className="w-5 h-5 rounded-full bg-[#53BB6C]/15 border border-[#53BB6C]/40 flex items-center justify-center shrink-0 mt-0.5 text-[#53BB6C]">
                       <CheckCircle2 size={13} className="stroke-[2.5]" />
                     </span>
                     <span className="text-sm text-gray-200 font-medium">
@@ -664,7 +668,7 @@ export default function ServicesPage() {
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="w-5 h-5 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center shrink-0 mt-0.5 text-primary">
+                    <span className="w-5 h-5 rounded-full bg-[#53BB6C]/15 border border-[#53BB6C]/40 flex items-center justify-center shrink-0 mt-0.5 text-[#53BB6C]">
                       <CheckCircle2 size={13} className="stroke-[2.5]" />
                     </span>
                     <span className="text-sm text-gray-200 font-medium">
@@ -672,7 +676,7 @@ export default function ServicesPage() {
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="w-5 h-5 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center shrink-0 mt-0.5 text-primary">
+                    <span className="w-5 h-5 rounded-full bg-[#53BB6C]/15 border border-[#53BB6C]/40 flex items-center justify-center shrink-0 mt-0.5 text-[#53BB6C]">
                       <CheckCircle2 size={13} className="stroke-[2.5]" />
                     </span>
                     <span className="text-sm text-gray-200 font-medium">
@@ -680,7 +684,7 @@ export default function ServicesPage() {
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="w-5 h-5 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center shrink-0 mt-0.5 text-primary">
+                    <span className="w-5 h-5 rounded-full bg-[#53BB6C]/15 border border-[#53BB6C]/40 flex items-center justify-center shrink-0 mt-0.5 text-[#53BB6C]">
                       <CheckCircle2 size={13} className="stroke-[2.5]" />
                     </span>
                     <span className="text-sm text-gray-200 font-medium">
@@ -688,7 +692,7 @@ export default function ServicesPage() {
                     </span>
                   </li>
                   <li className="flex items-start gap-3">
-                    <span className="w-5 h-5 rounded-full bg-primary/15 border border-primary/30 flex items-center justify-center shrink-0 mt-0.5 text-primary">
+                    <span className="w-5 h-5 rounded-full bg-[#53BB6C]/15 border border-[#53BB6C]/40 flex items-center justify-center shrink-0 mt-0.5 text-[#53BB6C]">
                       <CheckCircle2 size={13} className="stroke-[2.5]" />
                     </span>
                     <span className="text-sm text-gray-200 font-medium">
@@ -868,6 +872,7 @@ export default function ServicesPage() {
       </section>
 
       <NeglectRisks />
+      <GenerationLoss />
       <SolarSetups />
       <CleaningComparison />
       <SolarAmcFaqs />
@@ -879,7 +884,7 @@ export default function ServicesPage() {
         <div className="absolute -bottom-16 -left-16 w-60 h-60 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-4xl mx-auto px-6 relative z-10 text-center flex flex-col items-center gap-6">
-          <div className="w-12 h-12 bg-primary/10 border border-primary/20 rounded-full flex items-center justify-center text-primary mb-2">
+          <div className="w-12 h-12 bg-[#53BB6C]/10 border border-[#53BB6C]/30 rounded-full flex items-center justify-center text-[#53BB6C] mb-2">
             <Settings size={22} className="animate-spin" style={{ animationDuration: "12s" }} />
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black leading-tight">
@@ -892,7 +897,7 @@ export default function ServicesPage() {
           <div className="flex flex-wrap items-center justify-center gap-4 mt-2">
             <button
               onClick={() => setSelectedPkg("trial")}
-              className="bg-primary hover:bg-primary-hover text-slate-900 text-sm font-black px-8 py-3.5 rounded-xl transition-all shadow-md active:scale-95 cursor-pointer"
+              className="bg-primary hover:bg-primary-hover text-white text-sm font-black px-8 py-3.5 rounded-xl transition-all shadow-md active:scale-95 cursor-pointer"
             >
               Book Professional cleaning Visit
             </button>
