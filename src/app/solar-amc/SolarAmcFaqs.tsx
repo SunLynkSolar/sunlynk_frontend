@@ -24,7 +24,7 @@ const items = [
   },
   {
     question: "What is the 18-point solar maintenance check?",
-    answer: "It's a tool-based inspection of the panels, inverter, cables, structure and earthing during AMC visits. On the DC side alone it covers voltage, current, MC4 connectors, the junction box, surge protection, polarity and hotspots, using a multimeter, clamp meter and thermal camera.",
+    answer: "It's a tool-based inspection of the panels, inverter, cables, structure and earthing during AMC visits. On the DC side alone it covers voltage, current, MC4 connectors, the junction box, surge protection, polarity and visible panel damage, using a multimeter, clamp meter and a close visual inspection.",
   },
   {
     question: "Will I get proof of the work after each visit?",

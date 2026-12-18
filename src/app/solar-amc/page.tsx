@@ -386,12 +386,12 @@ export default function ServicesPage() {
       items: [
         { area: "DC Voltage", checks: "Voltage of individual string(s), abnormal voltage/drop", tool: "DC Multimeter", icon: Zap },
         { area: "DC Current", checks: "String operating current and imbalance between strings", tool: "DC Clamp Meter", icon: Activity },
-        { area: "MC4 Connectors", checks: "Loose connection, heating, corrosion, damage check", tool: "Visual + Thermal Camera", icon: Wrench },
+        { area: "MC4 Connectors", checks: "Loose connection, heating, corrosion, damage check", tool: "Visual + Torque Check", icon: Wrench },
         { area: "DC Cables", checks: "Cuts, insulation damage, loose routing, UV damage", tool: "Visual Inspection", icon: Eye },
-        { area: "DC Junction/Combiner Box", checks: "Fuse, terminals, SPD, connections, heating check", tool: "Multimeter + Thermal Camera", icon: Shield },
+        { area: "DC Junction/Combiner Box", checks: "Fuse, terminals, SPD, connections, heating check", tool: "Multimeter + Visual", icon: Shield },
         { area: "DC SPD", checks: "SPD indicator/status and physical condition check", tool: "Visual + Multimeter", icon: AlertCircle },
         { area: "Polarity", checks: "Correct +/− polarity of DC strings verification", tool: "DC Multimeter", icon: RefreshCw },
-        { area: "Module Hotspots", checks: "Abnormal solar panel cell temperature patterns", tool: "Thermal Camera*", icon: Flame },
+        { area: "Module Hotspots", checks: "Visible cell damage, discolouration and burn marks", tool: "Visual Inspection", icon: Flame },
       ],
     },
     {
@@ -401,10 +401,10 @@ export default function ServicesPage() {
       items: [
         { area: "Inverter DC Input", checks: "Input voltage/current and abnormal readings check", tool: "Multimeter + Clamp Meter", icon: Zap },
         { area: "Inverter AC Output", checks: "Voltage, current, frequency, output condition", tool: "AC Clamp Meter + Multimeter", icon: FileText },
-        { area: "AC DB", checks: "MCB/MCCB, terminals, busbars, SPD, wiring integrity", tool: "Multimeter + Thermal Camera", icon: Shield },
-        { area: "AC Connections", checks: "Loose or overheated AC terminal assessment", tool: "Thermal Camera", icon: Flame },
+        { area: "AC DB", checks: "MCB/MCCB, terminals, busbars, SPD, wiring integrity", tool: "Multimeter + Visual", icon: Shield },
+        { area: "AC Connections", checks: "Loose or overheated AC terminal assessment", tool: "Visual + Torque Check", icon: Flame },
         { area: "Generation", checks: "Current generation vs inverter/monitoring app data", tool: "Inverter App + Clamp Meter", icon: Sun },
-        { area: "Hotspots", checks: "Abnormally heated electrical connections detection", tool: "Thermal Camera", icon: Flame },
+        { area: "Hotspots", checks: "Burn marks, melting or discolouration at electrical connections", tool: "Visual Inspection", icon: Flame },
       ],
     },
     {
@@ -442,9 +442,6 @@ export default function ServicesPage() {
               <span className="text-white/40">&gt;</span>
               <span className="text-white font-medium">Solar Services & AMC</span>
             </div>
-            <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#72B228] mt-2">
-              SunLynkSure by SunLynk Solar · Your Link to Assurance
-            </span>
             <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-white mt-2 drop-shadow-md">
               Solar AMC in Lucknow That Keeps Your System <span className="text-primary">Clean, Checked and Earning</span>
             </h1>
@@ -743,9 +740,6 @@ export default function ServicesPage() {
                   </tbody>
                 </table>
               </div>
-              <p className="text-[10px] text-gray-400 mt-6 flex items-center gap-1">
-                <span>⚠️</span> *Thermal cameras are used to detect high resistance junctions, microcracks, and hotspots not visible to the naked eye.
-              </p>
             </div>
           </div>
         </div>
@@ -818,7 +812,7 @@ export default function ServicesPage() {
             <Settings size={22} className="animate-spin" style={{ animationDuration: "12s" }} />
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black leading-tight">
-            Book SunLynkSure Solar Panel Cleaning or AMC in Lucknow
+            Get in Touch with SunLynk Solar Service for solar Panel Cleaning or AMC in Lucknow
           </h2>
           <p className="text-sm sm:text-base text-gray-300 max-w-2xl leading-relaxed">
             Don't let dust, loose connections, or earth leakages drain your power output. Schedule a trial cleaning visit for ₹599 or start a full-year AMC today.
