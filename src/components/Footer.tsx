@@ -138,6 +138,11 @@ export default function Footer() {
                 />
               )}
             </Link>
+            {isAmc && (
+              <p className="ml-3 max-w-[180px] text-xs leading-snug text-slate-300">
+                SunLynkSure is the AMC service of <strong className="text-white">SunLynk Solar</strong>
+              </p>
+            )}
           </div>
 
           {/* Email Info */}
@@ -160,8 +165,8 @@ export default function Footer() {
             </div>
             <div>
               <span className="block text-xs uppercase tracking-wider text-gray-500 font-semibold">Call Us</span>
-              <a href="tel:+918573003001" className="hover:text-primary transition-colors font-medium">
-                +91 8573003001
+              <a href={isAmc ? "tel:+918573003002" : "tel:+918573003001"} className="hover:text-primary transition-colors font-medium">
+                {isAmc ? "+91 8573003002" : "+91 8573003001"}
               </a>
             </div>
           </div>

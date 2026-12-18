@@ -14,7 +14,12 @@ export const metadata: Metadata = {
     "solar inverter inspection",
     "solar brand service Lucknow",
     "solar panel cleaning cost",
-    "preventive maintenance solar panel"
+    "preventive maintenance solar panel",
+    "SunLynkSure solar AMC",
+    "solar panel cleaning Sitapur",
+    "solar AMC Barabanki",
+    "solar panel cleaning Mohanlalganj",
+    "solar maintenance Bijnor Road Lucknow"
   ]
 };
 

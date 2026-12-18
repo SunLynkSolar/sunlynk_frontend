@@ -37,6 +37,7 @@ import {
 import CleaningComparison from "./CleaningComparison";
 import SolarAmcFaqs from "./SolarAmcFaqs";
 import SunLynkSureResults, { SunLynkSureContact } from "./SunLynkSureResults";
+import { ServiceArea, SolarSetups, NeglectRisks } from "./AmcInfoSections";
 
 const servicedBrands = [
   { name: "Tata Power Solar", logo: "tata" },
@@ -62,6 +63,8 @@ interface FormState {
   whatsappNumber: string;
   pinCode: string;
   packageType: "trial" | "amc";
+  plantAge: string;
+  systemSize: string;
 }
 
 interface ChecklistItem {
@@ -93,6 +96,8 @@ function ServiceBookingPopup({
     whatsappNumber: "",
     pinCode: "",
     packageType: selectedPackage,
+    plantAge: "",
+    systemSize: "",
   });
   const [errors, setErrors] = useState<Partial<FormState>>({});
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -128,7 +133,17 @@ function ServiceBookingPopup({
     if (!form.pinCode.trim()) {
       newErrors.pinCode = "Pincode is required";
     } else if (!/^\d{6}$/.test(form.pinCode)) {
-      newErrors.pinCode = "Enter a valid 6-digit pincode";
+      newErrors.pinCode = "Enter a valid 6 digit pincode";
+    }
+    if (!form.plantAge) newErrors.plantAge = "Please select your plant's age";
+    if (form.packageType === "trial" && parseFloat(form.systemSize) > 5) {
+      newErrors.systemSize = "Trial is for up to 5 kW. Switch to custom quote";
+    }
+    const kw = parseFloat(form.systemSize);
+    if (!form.systemSize.trim()) {
+      newErrors.systemSize = "System size is required";
+    } else if (isNaN(kw) || kw <= 0 || kw > 10000) {
+      newErrors.systemSize = "Enter the size in kW, for example 3 or 5";
     }
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -154,7 +169,7 @@ function ServiceBookingPopup({
         fullName: form.fullName.trim(),
         whatsappNumber: form.whatsappNumber.trim(),
         pinCode: form.pinCode.trim(),
-        message: `Solar Service Booking Request: ${form.packageType === "trial" ? "Trial Package (₹599)" : "Full Year AMC Plan"}`
+        message: `Solar Service Booking Request: ${form.packageType === "trial" ? "Trial Package (₹599, up to 5 kW)" : "Full Year AMC Plan"} | System size: ${form.systemSize.trim()} kW | Plant age: ${form.plantAge}`
       };
 
       const res = await fetch(`${API_URL}/api/leads`, {
@@ -248,10 +263,61 @@ function ServiceBookingPopup({
                     onChange={handleChange}
                     className="w-full h-11 px-3 rounded-xl border border-gray-200 bg-gray-50 text-sm text-gray-800 outline-none transition-all focus:ring-2 focus:ring-primary/25 focus:border-primary font-medium"
                   >
-                    <option value="trial">Basic Trial Service (₹599)</option>
+                    <option value="trial">Basic Trial Service (₹599, up to 5 kW)</option>
                     <option value="amc">Full Year AMC Maintenance (Custom Quote)</option>
                   </select>
                 </div>
+
+                {/* System size and plant age */}
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="flex flex-col gap-1">
+                    <label htmlFor="systemSize" className="text-xs font-bold text-gray-600 flex items-center gap-1.5">
+                      <Zap size={11} className="text-primary" />
+                      System Size (kW)
+                    </label>
+                    <input
+                      id="systemSize"
+                      name="systemSize"
+                      type="number"
+                      inputMode="decimal"
+                      min="0"
+                      step="0.1"
+                      placeholder="e.g. 5"
+                      value={form.systemSize}
+                      onChange={handleChange}
+                      className={`w-full h-11 px-3.5 rounded-xl border text-sm text-gray-800 outline-none transition-all focus:ring-2 focus:ring-primary/25 focus:border-primary ${errors.systemSize ? "border-red-400 bg-red-50/50" : "border-gray-200 bg-gray-50"}`}
+                    />
+                    {errors.systemSize && <p className="text-[11px] text-red-500 font-semibold">{errors.systemSize}</p>}
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    <label htmlFor="plantAge" className="text-xs font-bold text-gray-600 flex items-center gap-1.5">
+                      <Clock size={11} className="text-primary" />
+                      How old is your plant?
+                    </label>
+                    <select
+                      id="plantAge"
+                      name="plantAge"
+                      value={form.plantAge}
+                      onChange={handleChange}
+                      className={`w-full h-11 px-3 rounded-xl border text-sm text-gray-800 outline-none transition-all focus:ring-2 focus:ring-primary/25 focus:border-primary font-medium ${errors.plantAge ? "border-red-400 bg-red-50/50" : "border-gray-200 bg-gray-50"}`}
+                    >
+                      <option value="" disabled>Select</option>
+                      <option value="Less than 1 year">Less than 1 year</option>
+                      <option value="1 to 3 years">1 to 3 years</option>
+                      <option value="3 to 5 years">3 to 5 years</option>
+                      <option value="More than 5 years">More than 5 years</option>
+                    </select>
+                    {errors.plantAge && <p className="text-[11px] text-red-500 font-semibold">{errors.plantAge}</p>}
+                  </div>
+                </div>
+                {form.packageType === "trial" && parseFloat(form.systemSize) > 5 && (
+                  <p className="text-xs font-medium text-[#231F20] bg-[#FBC110]/30 border border-[#FBC110] rounded-xl px-3 py-2">
+                    The ₹599 trial covers systems up to 5 kW. For your {form.systemSize} kW plant, our team shares a custom quote.{" "}
+                    <button type="button" className="font-bold underline" onClick={() => setForm((p) => ({ ...p, packageType: "amc" }))}>
+                      Switch to custom quote
+                    </button>
+                  </p>
+                )}
 
                 {/* Name */}
                 <div className="flex flex-col gap-1">
@@ -467,6 +533,7 @@ export default function ServicesPage() {
       </section>
 
       <SunLynkSureResults />
+      <ServiceArea />
 
       {/* 2. Package Pricing Comparison */}
       <section id="packages" className="py-16 md:py-24 bg-white border-b border-gray-100">
@@ -503,6 +570,7 @@ export default function ServicesPage() {
                   <span className="text-4xl font-black text-dark">₹599</span>
                   <span className="text-xs text-gray-400 font-bold uppercase tracking-wider">/ Visit Trial</span>
                 </div>
+                <p className="-mt-3 mb-2 text-xs font-bold text-[#3F7A12]">For systems up to 5 kW. Larger plants get a custom quote.</p>
 
                 <div className="border-t border-dashed border-gray-200 my-5" />
 
@@ -799,6 +867,8 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <NeglectRisks />
+      <SolarSetups />
       <CleaningComparison />
       <SolarAmcFaqs />
 

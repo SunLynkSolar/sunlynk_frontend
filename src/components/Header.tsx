@@ -11,6 +11,7 @@ export default function Header() {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [isSticky, setIsSticky] = useState(false);
   const pathname = usePathname();
+  const isAmc = pathname?.startsWith("/solar-amc") ?? false;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -47,9 +48,9 @@ export default function Header() {
             <Mail size={14} className="text-primary" />
             <span>info@sunlynksolar.com</span>
           </a>
-          <a href="tel:+918573003001" className="flex items-center gap-1.5 hover:text-primary transition-colors">
+          <a href={isAmc ? "tel:+918573003002" : "tel:+918573003001"} className="flex items-center gap-1.5 hover:text-primary transition-colors">
             <Phone size={14} className="text-primary" />
-            <span>+91 8573003001</span>
+            <span>{isAmc ? "+91 8573003002" : "+91 8573003001"}</span>
           </a>
         </div>
         <div className="text-gray-400 hidden sm:flex ">
@@ -67,7 +68,7 @@ export default function Header() {
         <div className="max-w-7xl mx-auto px-4 md:px-4 flex justify-between items-center">
           {/* Logo */}
           <Link href="/" className="relative flex items-center">
-            {pathname?.startsWith("/solar-amc") ? (
+            {isAmc ? (
               <Image
                 src="/new_assets/solar-amc/sunlynksure-logo.webp"
                 alt="SunLynkSure, the solar AMC service by SunLynk Solar"

@@ -44,11 +44,7 @@ function CountUp({ to, decimals = 0, start }: { to: number; decimals?: number; s
   useEffect(() => {
     if (!start) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce) {
-      setV(to);
-      return;
-    }
-    const dur = 1600;
+    const dur = reduce ? 1 : 1600;
     const t0 = performance.now();
     let raf = 0;
     const tick = (t: number) => {

@@ -13,6 +13,7 @@ export default function ClientLayoutWrapper({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const isAmc = pathname?.startsWith("/solar-amc") ?? false;
   const isAdminOrLogin =
     pathname === "/admin" ||
     pathname === "/login" ||
@@ -45,7 +46,7 @@ export default function ClientLayoutWrapper({
         >
           {/* WhatsApp Button */}
           <a
-            href="https://wa.me/918573003001?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20free%20Solar%20Consultation."
+            href={isAmc ? "https://wa.me/918573003002?text=Hi%2C%20I%27d%20like%20to%20book%20a%20SunLynkSure%20solar%20cleaning%20visit." : "https://wa.me/918573003001?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20free%20Solar%20Consultation."}
             target="_blank"
             rel="noopener noreferrer"
             className="group relative flex items-center justify-center w-12 h-12 rounded-full bg-[#2ecc71] text-white shadow-lg hover:scale-110 active:scale-95 transition-all duration-200"
@@ -61,13 +62,13 @@ export default function ClientLayoutWrapper({
 
           {/* Phone Button */}
           <a
-            href="tel:8573003001"
+            href={isAmc ? "tel:8573003002" : "tel:8573003001"}
             className="group relative flex items-center justify-center w-12 h-12 rounded-full bg-[#2ecc71] text-white shadow-lg hover:scale-110 active:scale-95 transition-all duration-200"
-            aria-label="Call 8573003001"
+            aria-label={isAmc ? "Call 8573003002" : "Call 8573003001"}
           >
             <Phone size={20} />
             <span className="absolute right-14 top-1/2 -translate-y-1/2 bg-slate-900/90 text-white text-xs font-semibold px-2.5 py-1.5 rounded-lg shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none whitespace-nowrap">
-              Call 8573003001
+              {isAmc ? "Call 8573003002" : "Call 8573003001"}
             </span>
           </a>
 
