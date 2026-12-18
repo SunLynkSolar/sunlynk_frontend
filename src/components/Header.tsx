@@ -67,14 +67,25 @@ export default function Header() {
         <div className="max-w-7xl mx-auto px-4 md:px-4 flex justify-between items-center">
           {/* Logo */}
           <Link href="/" className="relative flex items-center">
-            <Image
-              src="/new_assets/logo.png"
-              alt="SunLynk Solar Logo"
-              width={200}
-              height={100}
-              priority
-              className="object-contain"
-            />
+            {pathname?.startsWith("/solar-amc") ? (
+              <Image
+                src="/new_assets/solar-amc/sunlynksure-logo.webp"
+                alt="SunLynkSure, the solar AMC service by SunLynk Solar"
+                width={230}
+                height={53}
+                priority
+                className="object-contain"
+              />
+            ) : (
+              <Image
+                src="/new_assets/logo.png"
+                alt="SunLynk Solar Logo"
+                width={200}
+                height={100}
+                priority
+                className="object-contain"
+              />
+            )}
           </Link>
 
           {/* Desktop Nav */}

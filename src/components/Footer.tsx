@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Mail, Clock, Phone, Send } from "lucide-react";
 
 const SolarGridBackground: React.FC = () => {
@@ -95,6 +96,7 @@ const SolarGridBackground: React.FC = () => {
 };
 
 export default function Footer() {
+  const isAmc = usePathname()?.startsWith("/solar-amc") ?? false;
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
@@ -118,13 +120,23 @@ export default function Footer() {
           {/* Logo / Title */}
           <div className="flex items-center justify-start">
             <Link href="/" className="inline-block bg-white p-3 rounded-md">
-              <Image
-                src="/new_assets/logo.png"
-                width={150}
-                height={45}
-                alt="SunLynkLogo"
-                className="object-contain"
-              />
+              {isAmc ? (
+                <Image
+                  src="/new_assets/solar-amc/sunlynksure-logo.webp"
+                  width={200}
+                  height={46}
+                  alt="SunLynkSure, the solar AMC service by SunLynk Solar"
+                  className="object-contain"
+                />
+              ) : (
+                <Image
+                  src="/new_assets/logo.png"
+                  width={150}
+                  height={45}
+                  alt="SunLynkLogo"
+                  className="object-contain"
+                />
+              )}
             </Link>
           </div>
 

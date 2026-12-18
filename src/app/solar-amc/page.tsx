@@ -36,6 +36,7 @@ import {
 
 import CleaningComparison from "./CleaningComparison";
 import SolarAmcFaqs from "./SolarAmcFaqs";
+import SunLynkSureResults, { SunLynkSureContact } from "./SunLynkSureResults";
 
 const servicedBrands = [
   { name: "Tata Power Solar", logo: "tata" },
@@ -441,6 +442,9 @@ export default function ServicesPage() {
               <span className="text-white/40">&gt;</span>
               <span className="text-white font-medium">Solar Services & AMC</span>
             </div>
+            <span className="text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-[#72B228] mt-2">
+              SunLynkSure by SunLynk Solar · Your Link to Assurance
+            </span>
             <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-white mt-2 drop-shadow-md">
               Solar AMC in Lucknow That Keeps Your System <span className="text-primary">Clean, Checked and Earning</span>
             </h1>
@@ -799,6 +803,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <SunLynkSureResults />
       <CleaningComparison />
       <SolarAmcFaqs />
 
@@ -813,11 +818,12 @@ export default function ServicesPage() {
             <Settings size={22} className="animate-spin" style={{ animationDuration: "12s" }} />
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black leading-tight">
-            Get in Touch with SunLynk Solar Service for solar Panel Cleaning or AMC in Lucknow
+            Book SunLynkSure Solar Panel Cleaning or AMC in Lucknow
           </h2>
           <p className="text-sm sm:text-base text-gray-300 max-w-2xl leading-relaxed">
             Don't let dust, loose connections, or earth leakages drain your power output. Schedule a trial cleaning visit for ₹599 or start a full-year AMC today.
           </p>
+          <SunLynkSureContact dark />
           <div className="flex flex-wrap items-center justify-center gap-4 mt-2">
             <button
               onClick={() => setSelectedPkg("trial")}
