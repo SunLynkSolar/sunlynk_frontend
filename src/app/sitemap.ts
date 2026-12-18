@@ -1,27 +1,56 @@
 import type { MetadataRoute } from "next";
-import blogsData from "@/data/blogs.json";
 import solutionsData from "@/data/solutions.json";
+import { getAllPostsForSitemap, getCategories, type SitemapPost, type WpTerm } from "@/lib/wordpress";
 
 const BASE_URL = "https://www.sunlynksolar.com";
 
-// Helper function to safely fetch dynamic blogs from API with timeout
-async function fetchDynamicBlogs(): Promise<any[]> {
-  const apiUrl = process.env.NEXT_PUBLIC_API_URL;
-  if (!apiUrl || !apiUrl.startsWith("http")) {
-    return [];
-  }
-  try {
-    const res = await fetch(`${apiUrl}/api/blogs`, {
-      signal: AbortSignal.timeout(3000), // 3-second timeout
-      next: { revalidate: 3600 }, // cache for 1 hour
+export const revalidate = 60;
+
+async function wordpressRoutes(): Promise<MetadataRoute.Sitemap> {
+  const [postsOutcome, categoriesOutcome] = await Promise.allSettled([
+    getAllPostsForSitemap(),
+    getCategories(),
+  ]);
+
+  const posts: SitemapPost[] = postsOutcome.status === "fulfilled" ? postsOutcome.value : [];
+  const categories: WpTerm[] = categoriesOutcome.status === "fulfilled" ? categoriesOutcome.value : [];
+
+  if (postsOutcome.status === "rejected" || categoriesOutcome.status === "rejected") {
+    console.error("WordPress sitemap data was incomplete", {
+      posts: postsOutcome.status === "rejected" ? postsOutcome.reason : "ok",
+      categories: categoriesOutcome.status === "rejected" ? categoriesOutcome.reason : "ok",
     });
-    if (res.ok) {
-      return await res.json();
-    }
-  } catch (err) {
-    console.error("Failed to fetch dynamic blogs for sitemap:", err);
   }
-  return [];
+
+  const latestByCategory = new Map<number, Date>();
+  let newest: Date | null = null;
+  const postRoutes: MetadataRoute.Sitemap = posts.map((post) => {
+    const modified = parseDate(post.modified);
+    if (!newest || modified > newest) newest = modified;
+    for (const id of post.categoryIds) {
+      const previous = latestByCategory.get(id);
+      if (!previous || modified > previous) latestByCategory.set(id, modified);
+    }
+    return {
+      url: `${BASE_URL}/blog/${post.slug}/`,
+      lastModified: modified,
+      changeFrequency: "weekly",
+      priority: 0.6,
+    };
+  });
+
+  const categoryRoutes: MetadataRoute.Sitemap = categories.map((category) => ({
+    url: `${BASE_URL}/blog/category/${category.slug}/`,
+    lastModified: latestByCategory.get(category.id) ?? new Date(),
+    changeFrequency: "weekly",
+    priority: 0.5,
+  }));
+
+  return [
+    { url: `${BASE_URL}/blog/`, lastModified: newest ?? new Date(), changeFrequency: "daily", priority: 0.8 },
+    ...postRoutes,
+    ...categoryRoutes,
+  ];
 }
 
 // Helper to safely parse dates
@@ -51,49 +80,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/support/warranty/`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
     { url: `${BASE_URL}/solar-insurance/`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/solar-glossary/`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE_URL}/blog/`, lastModified: new Date(), changeFrequency: "daily", priority: 0.8 },
   ];
 
-  // 2. Fetch blogs (static JSON + dynamic API)
-  const dynamicBlogs = await fetchDynamicBlogs();
-  const allBlogsMap = new Map<string, { slug: string; date?: string }>();
-  
-  // Load static blogs
-  blogsData.forEach((blog) => {
-    allBlogsMap.set(blog.slug, { slug: blog.slug, date: blog.date });
-  });
-  
-  // Load dynamic blogs (overwrite/complement static list)
-  dynamicBlogs.forEach((blog: any) => {
-    if (blog && blog.slug) {
-      allBlogsMap.set(blog.slug, { slug: blog.slug, date: blog.createdAt || blog.date });
-    }
-  });
+  const blogRoutes = await wordpressRoutes();
 
-  const blogRoutes: MetadataRoute.Sitemap = Array.from(allBlogsMap.values()).map((blog) => ({
-    url: `${BASE_URL}/blog/${blog.slug}/`,
-    lastModified: parseDate(blog.date),
-    changeFrequency: "weekly",
-    priority: 0.6,
-  }));
-
-  // 3. Compile unique blog categories
-  const categoriesSet = new Set<string>();
-  blogsData.forEach((blog) => {
-    (blog.categories || []).forEach((cat) => {
-      categoriesSet.add(cat.toLowerCase().replace(/\s+/g, "-"));
-    });
-  });
-  dynamicBlogs.forEach((blog: any) => {
-    (blog.categories || []).forEach((cat: string) => {
-      categoriesSet.add(cat.toLowerCase().replace(/\s+/g, "-"));
-    });
-  });
-
-
-
-
-  // 5. Load solutions
+  // Load solutions
   const solutionRoutes: MetadataRoute.Sitemap = solutionsData.map((solution) => ({
     url: `${BASE_URL}/${solution.slug}/`,
     lastModified: new Date(),

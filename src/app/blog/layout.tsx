@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import BreadcrumbSchema from "@/components/BreadcrumbSchema";
+import "./wordpress.css";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Blog — Solar Energy Insights & Subsidies | SunLynk Solar",
