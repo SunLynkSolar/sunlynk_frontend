@@ -466,6 +466,8 @@ export default function ServicesPage() {
         </div>
       </section>
 
+      <SunLynkSureResults />
+
       {/* 2. Package Pricing Comparison */}
       <section id="packages" className="py-16 md:py-24 bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 md:px-8">
@@ -797,7 +799,6 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <SunLynkSureResults />
       <CleaningComparison />
       <SolarAmcFaqs />
 
