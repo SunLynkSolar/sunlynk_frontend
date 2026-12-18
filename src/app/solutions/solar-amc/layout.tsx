@@ -4,7 +4,7 @@ import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 export const metadata: Metadata = {
   title: "Solar AMC | Panel Cleaning Service in Lucknow | SunLynk Solar",
   description: "Solar AMC and panel cleaning in Lucknow for all brands. SunLynk Solar does electrical checks, fault repairs and earthing. Book a trial or a yearly plan.",
-  alternates: { canonical: "/solar-amc/" },
+  alternates: { canonical: "/solutions/solar-amc/" },
   keywords: [
     "solar panel cleaning Lucknow",
     "solar maintenance services",
@@ -33,7 +33,7 @@ export default function ServicesLayout({
       <BreadcrumbSchema
         items={[
           { name: "Home", item: "/" },
-          { name: "Solar Services & AMC", item: "/solar-amc/" }
+          { name: "Solar Services & AMC", item: "/solutions/solar-amc/" }
         ]}
       />
       {children}

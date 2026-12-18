@@ -36,7 +36,7 @@ export const dynamic = "force-static";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // 1. Define static routes (ending with trailing slash to match config)
   const staticRoutes: MetadataRoute.Sitemap = [
-    { url: `${BASE_URL}/solar-amc/`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE_URL}/solutions/solar-amc/`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/`, lastModified: new Date(), changeFrequency: "daily", priority: 1.0 },
     { url: `${BASE_URL}/about/`, lastModified: new Date(), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/cancellation-refund/`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.5 },

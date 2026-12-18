@@ -7,7 +7,8 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   async redirects() {
     return [
-      { source: "/services", destination: "/solar-amc", permanent: true },
+      { source: "/services", destination: "/solutions/solar-amc", permanent: true },
+      { source: "/solar-amc", destination: "/solutions/solar-amc", permanent: true },
       { source: "/solutions/homes", destination: "/solutions/residential", permanent: true },
       { source: "/solutions/on-grid-solar", destination: "/on-grid-solar", permanent: true },
       { source: "/solutions/hybrid-solar", destination: "/hybrid-solar", permanent: true },

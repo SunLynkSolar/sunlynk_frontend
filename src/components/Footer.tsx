@@ -96,7 +96,7 @@ const SolarGridBackground: React.FC = () => {
 };
 
 export default function Footer() {
-  const isAmc = usePathname()?.startsWith("/solar-amc") ?? false;
+  const isAmc = usePathname()?.startsWith("/solutions/solar-amc") ?? false;
   const [email, setEmail] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
@@ -249,7 +249,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/solar-amc" className="hover:text-primary transition-colors flex items-center gap-1">
+                <Link href="/solutions/solar-amc" className="hover:text-primary transition-colors flex items-center gap-1">
                   <span>•</span> Solar Services & AMC
                 </Link>
               </li>

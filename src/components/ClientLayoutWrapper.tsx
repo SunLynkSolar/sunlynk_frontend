@@ -13,7 +13,7 @@ export default function ClientLayoutWrapper({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const isAmc = pathname?.startsWith("/solar-amc") ?? false;
+  const isAmc = pathname?.startsWith("/solutions/solar-amc") ?? false;
   const isAdminOrLogin =
     pathname === "/admin" ||
     pathname === "/login" ||
