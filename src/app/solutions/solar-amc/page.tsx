@@ -166,7 +166,15 @@ function ServiceBookingPopup({
 
     try {
       const payload = {
-        type: `service_${form.packageType}`,
+        // Backend accepts only residential, society, commercial or popup as type,
+        // so AMC details travel in tags, which the admin panel shows on each lead.
+        type: "residential",
+        tags: [
+          "sunlynksure amc",
+          form.packageType === "trial" ? "trial 599 up to 5 kw" : "yearly amc custom quote",
+          `system ${form.systemSize.trim()} kw`,
+          `plant age ${form.plantAge.toLowerCase()}`,
+        ],
         fullName: form.fullName.trim(),
         whatsappNumber: form.whatsappNumber.trim(),
         pinCode: form.pinCode.trim(),
